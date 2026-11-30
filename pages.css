@@ -1,0 +1,37 @@
+/* Pages de lecture (Beginners, History) : même identité que l'accueil. */
+:root{--bg:#1f2a52;--fg:#fff;--soft:#c5cbe0;--gold:#f0c370;--card:#fffdf9;--ink:#1f2a52;--muted:#5d6580;--line:#e4dccb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;padding-inline:16px;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:12px;position:relative;z-index:1}
+.logo{font:800 2rem/1.5 "Shippori Mincho",serif;color:var(--gold);text-decoration:none}
+rt{font-size:.34em;font-weight:500;user-select:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:30px}
+nav a:hover{background:#8884}
+nav a[aria-current]{border:1px solid var(--gold);color:var(--gold)}
+.hero{max-width:1000px;margin:0 auto;text-align:center;padding:28px 0 32px}
+h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.25;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);color:var(--gold)}
+.hero p{margin:8px 0 0;color:var(--soft)}
+.layout{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:16px;font-size:.9rem}
+aside b{color:var(--gold)}aside ul{list-style:none;margin:8px 0;padding:0}
+aside a{display:block;padding:3px 0;color:var(--soft);text-decoration:none}aside a:hover{color:var(--fg)}
+main{background:var(--card);color:var(--ink);border-radius:18px;padding:8px clamp(18px,5vw,44px) 28px}
+section{padding-top:24px;scroll-margin-top:8px}
+h2{font-size:1.5rem;border-bottom:2px solid var(--gold);padding-bottom:4px}
+h3{font-size:1.1rem;margin-top:16px}
+p{margin:10px 0}li{margin:4px 0}
+main a{color:#2f4a9e;overflow-wrap:anywhere}
+.figs{display:flex;flex-wrap:wrap;gap:16px}
+figure{margin:0;flex:1 1 150px;max-width:240px;text-align:center}figure svg{width:100%;display:block}
+figcaption{color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cards a{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;background:#fff}
+.cards a:hover{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.cards b{display:block;font:800 1.15rem "Shippori Mincho",serif;color:var(--ink)}.cards span{color:var(--muted);font-size:.9rem}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:22px 0}footer a{color:var(--gold)}
+.fold{position:fixed;width:clamp(90px,18vw,230px);right:-4vw;bottom:-4vw;transform:rotate(160deg);pointer-events:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:14px}aside{position:static}aside ul{display:flex;flex-wrap:wrap;gap:6px}aside a{border:1px solid #fff4;border-radius:30px;padding:3px 10px}.fold{display:none}}

@@ -19,6 +19,8 @@ button:hover{background:#8884}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2{font-family:"Shippori Mincho",serif;line-height:1.2;margin:0}
 header{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px;padding-block:12px;position:relative;z-index:1}
+header a{color:inherit;text-decoration:none;border-radius:30px;padding:6px 12px}
+header a:hover{background:#8884}
 header .add{border:1px solid var(--gold);color:var(--gold)}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative;z-index:1;width:100%;max-width:660px;margin:auto;padding-bottom:8vh}
 .brand{text-align:center}
@@ -34,6 +36,7 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding-block:14px;p
 .fold{position:fixed;width:clamp(90px,22vw,280px);pointer-events:none}
 .fold.l{left:-4vw;top:-4vw;transform:rotate(-15deg)}.fold.r{right:-4vw;bottom:-4vw;transform:rotate(160deg)}
 .searching main{justify-content:flex-start;max-width:760px;gap:14px;padding-bottom:20px}
+h1 rt{font-size:.26em;font-weight:500;letter-spacing:.05em;user-select:none}
 .searching h1{font-size:2.4rem}.searching .brand p,.searching .chips,.searching .fold{display:none}
 #results,#page{width:100%;background:var(--card);color:var(--ink);border-radius:18px;padding:18px;color-scheme:light}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -66,9 +69,9 @@ dialog{max-height:90vh}
 <body>
 <svg class="fold l" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg><svg class="fold r" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>
 <div class="app" id="app">
-<header><button data-i="start">Beginners</button><button data-i="history">History</button><button data-i="about">About</button><button class="add" id="add">+ Add a model</button></header>
+<header><a href="beginners.html">Beginners</a><a href="history.html">History</a><button data-i="about">About</button><button class="add" id="add">+ Add a model</button></header>
 <main>
-  <div class="brand"><h1 id="home" tabindex="0">折り紙</h1><p>The origami search engine</p></div>
+  <div class="brand"><h1 id="home" tabindex="0" lang="ja"><ruby>折<rt>お</rt></ruby>り<ruby>紙<rt>がみ</rt></ruby></h1><p>The origami search engine</p></div>
   <form class="bar" id="search" role="search"><input id="q" placeholder="Crane, tsuru, frog…" aria-label="Search origami models" autocomplete="off"><button>Search</button></form>
   <div class="chips"><button data-level="Beginner">Easy models</button><button id="random">Surprise me</button></div>
   <section id="results" hidden>
@@ -112,7 +115,15 @@ function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<
   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
 function match(m,q){const t=norm([m.n,m.d,m.p,m.k||""].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
 function view(name){$("results").hidden=name!=="results";$("page").hidden=name!=="page";$("app").classList.toggle("searching",name!=="home");document.body.classList.toggle("searching",name!=="home")}
-const slug=m=>"model-"+norm(m.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+(models.indexOf(m)>3?"-"+models.indexOf(m):"");
+function setId(m){
+  if(m.id)return;
+  const base=norm(m.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"model";
+  let id=base,n=2;
+  while(models.some(x=>x!==m&&x.id===id))id=base+"-"+n++;
+  m.id=id;
+}
+models.forEach(setId);
+const slug=m=>"model-"+m.id;
 function renderResults(){
   view("results");const q=norm($("q").value.trim());
   const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value));
@@ -165,8 +176,6 @@ $("home").onkeydown=e=>{if(e.key==="Enter")$("home").click()};
 document.querySelector("[data-level]").onclick=()=>{reset();$("level").value="Beginner";search()};
 $("random").onclick=()=>{const r=models.filter(m=>m.d!=="Fictional designer");sheet(r[Math.floor(Math.random()*r.length)])};
 const info={
- start:["New to folding?","Learn the valley and mountain folds, take a 15 cm square of kami, then try the masu box, the jumping frog and the crane."],
- history:["A short history","Ori means folding and kami means paper. In Japan, folding grew from ceremonial uses into a popular pastime during the Edo period. In the 20th century, Akira Yoshizawa helped shape today's diagram language."],
  about:["A community project","Searching is free and needs no account. Designers are credited, and instructions are shared only with permission or linked. Optional support would help pay for hosting and for the time spent building the site."]};
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
   const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
@@ -179,7 +188,7 @@ $("addform").onsubmit=e=>{
   if(!v("f_name")||!v("f_designer"))return;
   const u=/^https?:\/\//.test(v("f_link"))?v("f_link"):"";
   const m={n:v("f_name"),d:v("f_designer"),l:v("f_level"),h:v("f_time"),c:v("f_sheets"),img:$("f_photo").files[0]?URL.createObjectURL($("f_photo").files[0]):"",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
-  models.push(m);$("dlg").close();e.target.reset();$("dup").replaceChildren();sheet(m);
+  models.push(m);setId(m);$("dlg").close();e.target.reset();$("dup").replaceChildren();sheet(m);
 };
 $("f_name").oninput=()=>{const q=norm($("f_name").value.trim());const r=q.length>2?models.filter(m=>match(m,q)):[];
   $("dup").replaceChildren(...(r.length?[el("span","Already listed? ","muted"),...r.map(m=>{const b=el("button",m.n);b.type="button";b.onclick=()=>{$("dlg").close();sheet(m)};return b})]:[]))};
