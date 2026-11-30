@@ -19,6 +19,7 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 ## État actuel
 Maquette statique : recherche tolérante aux fautes, fiches d'exemple, ajout non enregistré, soutien factice.
 Fait : bouton retour, une adresse par fiche (#model-nom), fiche détaillée avec photo, temps, feuilles et tailles.
+Les modèles sont dans models.js (photos dans photos/, sans métadonnées ; crease patterns dans diagrams/).
 
 ## Idées à construire
 1. Fiche modèle : photo, créateur, niveau, temps, feuilles, papier, tailles, sources, conseils.

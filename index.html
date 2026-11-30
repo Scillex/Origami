@@ -53,7 +53,13 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 #page h3{margin:0 0 6px;font:800 1.05rem "Shippori Mincho",serif;border-bottom:2px solid var(--gold)}
 #page p{margin:0}#page a{overflow-wrap:anywhere}
 .photo{min-height:180px;display:flex;align-items:center;justify-content:center;background:#f4ecdc;border-radius:12px;overflow:hidden}
+.cp{display:block;width:100%;max-width:420px;margin:6px auto}
 .photo img{max-height:340px;max-width:100%}
+.photo.has{background:#000}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:-10px}
+.thumbs button{width:76px;height:52px;padding:0;overflow:hidden;background:#000;border:2px solid transparent;border-radius:8px}
+.thumbs button[aria-pressed=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 dialog{max-height:90vh}
 </style>
 </head>
@@ -86,8 +92,7 @@ dialog{max-height:90vh}
     <label class="field">Designer*<input id="f_designer" required pattern=".*\S.*" placeholder="Satoshi Kamiya"></label>
     <label class="field">Level<select id="f_level"><option>Not rated</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select></label>
     <label class="field">Folding time<input id="f_time" placeholder="3 hours"></label>
-    <label class="field">Number of sheets<input id="f_sheets" type="number" min="1"></label>
-    <label class="field">Finished size (cm)<input id="f_final" type="number" min="1" step="0.5"></label>
+    <label class="field">Number of sheets (if more than one)<input id="f_sheets" type="number" min="1"></label>
     <label class="field">Your own photo of the folded model<input id="f_photo" type="file" accept="image/*"></label>
     <label class="field">Recommended paper<input id="f_paper" placeholder="Tissue foil"></label>
     <label class="field">Paper size (cm)<input id="f_size" type="number" min="1" max="300"></label>
@@ -97,14 +102,9 @@ dialog{max-height:90vh}
     <button type="button" id="close">Close</button>
   </form>
 </dialog>
+<script src="models.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const models=[
- {k:"tsuru grue",n:"Crane (orizuru)",d:"Traditional",l:"Beginner",c:"1",p:"Kami",s:"15 cm",a:"Free and legal",t:"Crease the bird base firmly before opening it."},
- {k:"boite",n:"Masu box",d:"Traditional",l:"Beginner",c:"1",p:"Slightly thick paper",s:"20 cm",a:"Free and legal",t:"Precise first folds decide the final shape."},
- {k:"grenouille",n:"Jumping frog",d:"Traditional",l:"Beginner",c:"1",p:"Thin card",s:"Card-sized rectangle",a:"Free and legal",t:"Stiffer paper jumps better."},
- {n:"Example dragon (fictional)",d:"Fictional designer",l:"Complex",p:"Tissue foil",s:"50 cm",a:"Book",t:"Shows how a book reference (title, page, ISBN) would appear."}
-];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
@@ -117,7 +117,7 @@ function renderResults(){
   view("results");const q=norm($("q").value.trim());
   const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value));
   $("count").textContent=r.length?r.length+" result(s)":"No result. Try another word or remove a filter.";
-  $("list").replaceChildren(...r.map(m=>{const b=el("button","","result");b.append(el("b",m.n),el("span",[m.d,m.l,m.p,m.a].join(" · ")));b.onclick=()=>sheet(m);return b}));
+  $("list").replaceChildren(...r.map(m=>{const b=el("button","","result");b.append(el("b",m.n),el("span",[m.d,m.l,m.p,m.a].filter(Boolean).join(" · ")));b.onclick=()=>sheet(m);return b}));
 }
 const reset=()=>{$("q").value="";$("level").value="";$("access").value=""};
 function route(){
@@ -137,17 +137,24 @@ function renderSheet(m){
   copy.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>copy.textContent="Link copied",()=>copy.textContent="Copy the address bar");
   top.append(back,copy);
   const photo=el("div","","photo");
-  if(m.img){const i=el("img");i.src=m.img;i.alt="Folded "+m.n;photo.append(i)}else photo.append(el("span","No photo yet","muted"));
+  const thumbs=el("div","","thumbs");
+  if(m.img){
+    const main=el("img");main.src=m.img;main.alt="Folded "+m.n;photo.append(main);photo.classList.add("has");
+    if(m.more)[m.img,...m.more].forEach((src,n)=>{
+      const b=el("button"),i=el("img");b.type="button";b.setAttribute("aria-label","Photo "+(n+1));b.setAttribute("aria-pressed",n===0);i.src=src;i.alt="";b.append(i);
+      b.onclick=()=>{main.src=src;[...thumbs.children].forEach(x=>x.setAttribute("aria-pressed",x===b))};thumbs.append(b)});
+  }else photo.append(el("span","No photo yet","muted"));
   const head=el("div");head.append(el("h2",m.n),el("p","by "+m.d,"muted"));
   if(m.k)head.append(el("p","Also known as: "+m.k.split(" ").join(", "),"muted"));
   const block=(title,rows)=>{const sec=el("div"),dl=el("dl");rows.forEach(([k,v])=>dl.append(el("dt",k),el("dd",v||"Not filled in yet",v?"":"muted")));sec.append(el("h3",title),dl);return sec};
   const learn=block("Where to learn it",[["Instructions",m.a]]);
-  if(m.u){const x=el("a",m.u);x.href=m.u;x.target="_blank";x.rel="noopener";learn.append(x)}
+  if(m.u){const x=el("a",/youtu/.test(m.u)?"Watch the video tutorial":m.u);x.href=m.u;x.target="_blank";x.rel="noopener";learn.append(x)}
+  if(m.cp){const l=el("a"),i=el("img","","cp");l.href=m.cp;l.target="_blank";i.src=m.cp;i.alt="Crease pattern of "+m.n;l.append(i);learn.append(el("p","Crease pattern by "+m.d,"muted"),l)}
   const tips=el("div");tips.append(el("h3","Tips"),el("p",m.t||"No tip yet",m.t?"":"muted"));
   const folded=el("div");folded.append(el("h3","I folded it"),el("p","Photos from other folders will appear here once accounts exist.","muted"));
-  $("page").replaceChildren(top,photo,head,
-    block("Folding",[["Level",m.l],["Time",m.h],["Sheets",m.c]]),
-    block("Paper",[["Type",m.p],["Starting size",m.s],["Finished size",m.f]]),
+  $("page").replaceChildren(top,photo,...(thumbs.children.length?[thumbs]:[]),head,
+    block("Folding",[["Level",m.l],["Time",m.h],...(m.c>1?[["Sheets",m.c]]:[])]),
+    block("Paper",[["Type",m.p],["Starting size",m.s],...(m.f?[["Finished size",m.f]]:[])]),
     learn,tips,folded);
 }
 $("search").onsubmit=e=>{e.preventDefault();search()};
@@ -171,7 +178,7 @@ $("addform").onsubmit=e=>{
   const v=i=>$(i).value.trim();
   if(!v("f_name")||!v("f_designer"))return;
   const u=/^https?:\/\//.test(v("f_link"))?v("f_link"):"";
-  const m={n:v("f_name"),d:v("f_designer"),l:v("f_level"),h:v("f_time"),c:v("f_sheets"),f:v("f_final")?v("f_final")+" cm":"",img:$("f_photo").files[0]?URL.createObjectURL($("f_photo").files[0]):"",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
+  const m={n:v("f_name"),d:v("f_designer"),l:v("f_level"),h:v("f_time"),c:v("f_sheets"),img:$("f_photo").files[0]?URL.createObjectURL($("f_photo").files[0]):"",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
   models.push(m);$("dlg").close();e.target.reset();$("dup").replaceChildren();sheet(m);
 };
 $("f_name").oninput=()=>{const q=norm($("f_name").value.trim());const r=q.length>2?models.filter(m=>match(m,q)):[];
