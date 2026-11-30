@@ -69,7 +69,9 @@ html header a.logo{background:none!important;border:0!important;box-shadow:none!
 
 /* ---------- Studio : la vitrine du site ---------- */
 .themes button[data-t=studio]::before{background:linear-gradient(135deg,#fff 50%,#3546c9 50%)}
-.showcase{display:none}
+.showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;margin-top:6px}
+.searching .showcase{display:none}
+body:not(.searching) main{max-width:760px}
 html[data-theme=studio]{--bg:#f8f8fb;--fg:#151826;--soft:#5a6076;--gold:#3546c9;--card:#fff;--ink:#151826;--muted:#656b80;--line:#e6e7ef;color-scheme:light}
 html[data-theme=studio] body{background:var(--bg) url(images/studio.svg) center/cover fixed}
 html[data-theme=studio] :is(body,button,input,select,textarea,.info b,.stat b){font-family:"Inter","Noto Sans JP",system-ui,sans-serif}
@@ -96,14 +98,18 @@ html[data-theme=studio] main{padding-bottom:0}
 html[data-theme=studio]:not(.x) body:not(.searching) h1{font-size:clamp(3.2rem,11vw,5.2rem)}
 html[data-theme=studio] body:not(.searching) main{max-width:760px;gap:18px}
 html[data-theme=studio] body:not(.searching) .bar{max-width:640px}
-html[data-theme=studio] .showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;margin-top:6px}
-html[data-theme=studio] .searching .showcase{display:none}
 .showcase .pic{aspect-ratio:4/3}
 .showcase .info{padding:7px 10px 9px}
 .showcase .info b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .showcase .info span:nth-of-type(n+2),.showcase .pic small{display:none}
-@media(max-width:600px){html[data-theme=studio] .showcase{gap:8px}.showcase .pic{aspect-ratio:1}.showcase .info{display:none}.showcase .tile{border-radius:12px}}
-@media(max-height:640px){html[data-theme=studio] .brand p{display:none}}
+@media(max-width:600px){.showcase{gap:8px}.showcase .pic{aspect-ratio:1}.showcase .info{display:none}.showcase .tile{border-radius:12px}}
+@media(max-height:640px){body:not(.searching) .brand p{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-theme=studio] .tile{transition:none}}
 html[data-theme=studio] header a.logo{font-size:2rem;font-weight:800}
 @media(max-width:480px){.stat{padding:9px 8px!important;column-gap:7px!important;grid-template-columns:20px 1fr!important}.stat svg{width:20px!important;height:20px!important}}
+/* Section en cours de lecture, dans le sommaire */
+html body .layout aside a.on{background:var(--gold);color:var(--card);font-weight:700}
+html[data-theme=kawaii] body .layout aside a.on{background:#14213d;color:#ffd84d}
+/* Accueil sur un seul écran, même avec les vignettes */
+@media(max-height:780px){body:not(.searching) main{gap:16px;padding-bottom:0}html:not([data-theme=studio]) body:not(.searching) h1{font-size:clamp(3.2rem,11vw,5.2rem)}}
+@media(max-height:700px){body:not(.searching) main{gap:12px}html body:not(.searching):not(.x) h1{font-size:clamp(2.8rem,9vw,3.8rem)!important}body:not(.searching) .brand p{display:none}body:not(.searching) header{padding-block:8px}body:not(.searching) footer{padding-block:8px}}

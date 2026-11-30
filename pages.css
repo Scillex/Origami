@@ -18,7 +18,7 @@ h1{font-size:clamp(2.2rem,8vw,3.6rem);color:var(--gold)}
 .layout{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
 aside{position:sticky;top:16px;font-size:.9rem}
 aside b{color:var(--gold)}aside ul{list-style:none;margin:8px 0;padding:0}
-aside a{display:block;padding:3px 0;color:var(--soft);text-decoration:none}aside a:hover{color:var(--fg)}
+aside a{display:block;padding:3px 10px;border-radius:8px;color:var(--soft);text-decoration:none;transition:background .2s,color .2s}aside a:hover{color:var(--fg)}
 main{background:var(--card);color:var(--ink);border-radius:18px;padding:8px clamp(18px,5vw,44px) 28px}
 section{padding-top:24px;scroll-margin-top:8px}
 h2{font-size:1.5rem;border-bottom:2px solid var(--gold);padding-bottom:4px}

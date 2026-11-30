@@ -1,6 +1,6 @@
-// Choix du style : Studio (vitrine, par défaut), Dawn (id light), Night (id dark), Kawaii. Mémorisé dans le navigateur.
+// Choix du style : Studio (vitrine, par défaut), Kawaii, Dawn (id light), Night (id dark). Mémorisé dans le navigateur.
 (()=>{
-const THEMES=[["studio","Studio"],["light","Dawn"],["dark","Night"],["kawaii","Kawaii"]],root=document.documentElement;
+const THEMES=[["studio","Studio"],["kawaii","Kawaii"],["light","Dawn"],["dark","Night"]],root=document.documentElement;
 const read=()=>{try{return localStorage.getItem("style")}catch(e){return null}};
 const apply=t=>{root.dataset.theme=THEMES.some(x=>x[0]===t)?t:"studio"};
 apply(read());

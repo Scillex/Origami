@@ -156,7 +156,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textCont
 function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));
   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
-function match(m,q){const t=norm([m.n,m.d,m.p,m.k||""].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
+function match(m,q){const t=norm([m.n,m.d,m.p,m.k||"",...Object.values(m.names||{})].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
 function view(name){$("results").hidden=name!=="results";$("page").hidden=name!=="page";$("app").classList.toggle("searching",name!=="home");document.body.classList.toggle("searching",name!=="home")}
 function setId(m){
   if(m.id)return;
@@ -242,7 +242,8 @@ function renderSheet(m){
   if(m.u)left.append(video(m));
   if(m.t){const t=panel("Folding tip",el("p",m.t));t.classList.add("tip");right.append(t)}
   if(m.cp){const a=link(m.cp,""),i=el("img","","cp");i.src=m.cp;i.alt="Crease pattern of "+m.n;a.append(i);right.append(panel("Crease pattern",a,el("p","By "+m.d+". Click to enlarge.","muted")))}
-  if(m.k)right.append(panel("Also known as",el("p",m.k.split(" ").join(", "))));
+  const lang=(navigator.language||"en").slice(0,2).toLowerCase(),local=m.names&&m.names[lang];
+  if(local&&norm(local)!==norm(m.n)){const p=el("p",local);p.lang=lang;right.append(panel("Also known as",p))}
   if(!stats.children.length&&!m.t)right.append(panel("Details",el("p","Folding details are coming soon.","muted")));
   right.append(panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));
   cols.append(left,right);card.append(top,head,cols);

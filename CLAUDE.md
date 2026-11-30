@@ -11,6 +11,9 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 - Interface en anglais. Maquette de référence : index.html (à placer dans le dépôt).
 - Ancien projet : https://github.com/Scillex/Origami
 
+- Les vignettes d'accueil sont présentes dans les quatre styles ; ordre : Studio, Kawaii, Dawn, Night.
+- Noms des modèles affichés selon la langue du navigateur (champ names dans models.js).
+- Pages de lecture : le sommaire met en évidence la section lue (toc.js).
 - Quatre styles au choix (themes.css, theme.js) : Studio est la vitrine du site (par défaut : clair, professionnel, bleu indigo, photos des modèles sur l'accueil ; images/studio.svg). Alternatives : Dawn et Night (paysage en origami), Kawaii (jaune, ne pas le changer). Le style « papier kraft » a été rejeté. Vérifier les quatre à chaque changement visuel.
 - Vidéos YouTube intégrées dans la fiche (le lecteur ne marche qu'en ligne, pas en file://).
 - Résultats en grille d'images, grande page par modèle avec suggestions.
