@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Courier+Prime:wght@400;700&display=swap");
+/* Les trois styles du site (miko par défaut). Ils surchargent la mise en page de base. */
+
+/* Sélecteur : trois pastilles en bas à gauche */
+.themes{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:2px;padding:3px;border-radius:30px;background:#fffc;box-shadow:0 2px 10px #0004}
+.themes button{width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.themes button::before{content:"";width:18px;height:18px;border-radius:50%;border:1px solid #0004}
+.themes button[data-t=miko]::before{background:linear-gradient(135deg,#d90a0a 50%,#fff 50%)}
+.themes button[data-t=kawaii]::before{background:linear-gradient(135deg,#ffd84d 50%,#ef4f6b 50%)}
+.themes button[data-t=dark]::before{background:linear-gradient(135deg,#16100d 50%,#e9a566 50%)}
+.themes button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #14213d}
+.themes button:hover{background:#0001}
+@media(max-width:900px){footer{padding-bottom:52px!important}}
+.kface{display:none;transform-box:view-box;transform-origin:55px 50px;transform:rotate(-160deg)}
+.fold.l .kface{transform:rotate(15deg)}
+
+/* ---------- Kawaii ---------- */
+html[data-theme=kawaii]{--bg:#ffd84d;--fg:#14213d;--soft:#4a4326;--gold:#ef4f6b;--card:#fff;--ink:#14213d;--muted:#55607a;--line:#f1d9de;color-scheme:light}
+html[data-theme=kawaii] body{background-image:radial-gradient(#fff7 3px,#0000 4px);background-size:34px 34px}
+html[data-theme=kawaii] :is(body,h1,h2,h3,h4,button,input,select,textarea,.brand p,.info b,.result b,.cards b,.logo){font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+html[data-theme=kawaii] .kface{display:inline}
+html[data-theme=kawaii] :is(h1,.logo){color:#14213d}
+html[data-theme=kawaii] rt{color:#c0233f}
+html[data-theme=kawaii] .bar{border:3px solid #14213d;box-shadow:6px 6px 0 #14213d}
+html[data-theme=kawaii] :is(.bar button,.primary){color:#14213d;background:#ff9fb2}
+html[data-theme=kawaii] :is(.chips button,header .add,nav a[aria-current]){border:2px solid #14213d;background:#fff;color:#14213d}
+html[data-theme=kawaii] :is(.tile,.sheet,#page .sheet){border:3px solid #14213d;box-shadow:5px 5px 0 #14213d;border-radius:22px}
+html[data-theme=kawaii] .layout main{border:3px solid #14213d;box-shadow:6px 6px 0 #14213d}
+html[data-theme=kawaii] :is(#page h4,aside b,footer a){color:#14213d}
+html[data-theme=kawaii] .filters select{border:2px solid #14213d}
+html[data-theme=kawaii] .cards a{border:2px solid #14213d}
+
+/* ---------- Dark (galerie, tons chauds) ---------- */
+html[data-theme=dark]{--bg:#16100d;--fg:#f6ece0;--soft:#bfae9c;--gold:#e9a566;--card:#221914;--ink:#f6ece0;--muted:#b3a08e;--line:#3d2e24;color-scheme:dark}
+html[data-theme=dark] body{background-image:radial-gradient(ellipse 80% 60% at 50% 38%,#5a321c66,#0000 70%);background-attachment:fixed}
+html[data-theme=dark] :is(h1,.logo){color:#f6ece0}
+html[data-theme=dark] rt{color:#e9a566}
+html[data-theme=dark] .fold{display:none}
+html[data-theme=dark] .bar{background:#261c16;border:1px solid #5a4231;box-shadow:0 10px 40px #0007}
+html[data-theme=dark] :is(.bar button,.primary){background:#e9a566;color:#1d130c}
+html[data-theme=dark] :is(#results,.sheet,#page,dialog){color-scheme:dark}
+html[data-theme=dark] :is(select,.field input,.field textarea,.cards a){background:#261c16;color:#f6ece0;border-color:#4a372a}
+html[data-theme=dark] .filters select{background:#261c16}
+html[data-theme=dark] .tile{background:var(--card);border-radius:14px}
+html[data-theme=dark] .pic{background:#000;box-shadow:none}
+html[data-theme=dark] .info{padding-inline:12px}
+html[data-theme=dark] .photo{background:#000}
+html[data-theme=dark] :is(.sheet a,main a){color:#f0b57c}
+html[data-theme=dark] .cards a:hover{box-shadow:0 0 0 2px #e9a566}
+@media(max-width:760px){html[data-theme=kawaii] aside a{border:2px solid #14213d;background:#fff;color:#14213d}}
+
+/* ---------- Miko (d'après la chaîne YouTube MIKO) ---------- */
+html[data-theme=miko]{--bg:#fff;--fg:#111;--soft:#555;--gold:#d90a0a;--card:#fff;--ink:#111;--muted:#666;--line:#e6e6e6;color-scheme:light}
+html[data-theme=miko] :is(h1,.logo,.brand p,#page h2,#page h3,#page h4,.layout h2,.layout h3,.info b,.cards b,.chips button,header a,header button,nav a,.bar input,aside b){font-family:"Courier Prime","Courier New",monospace}
+html[data-theme=miko] :is(h1,.logo){color:#111}
+html[data-theme=miko] rt{color:#d90a0a;font-family:"Noto Sans JP",sans-serif}
+html[data-theme=miko] .fold{display:none}
+html[data-theme=miko] #home::before{content:"";display:block;width:104px;height:104px;margin:0 auto 6px;background:url(images/miko-logo.png) center/contain no-repeat}
+html[data-theme=miko] .searching #home::before,html[data-theme=miko] .logo::before{content:"";display:inline-block;width:42px;height:42px;margin:0 8px 0 0;vertical-align:middle;background:url(images/miko-logo.png) center/contain no-repeat}
+html[data-theme=miko] .bar{border:2px solid #111;box-shadow:none}
+html[data-theme=miko] .bar:focus-within{box-shadow:0 0 0 3px #ffc98a}
+html[data-theme=miko] :is(.bar button,.primary){background:#d90a0a;color:#fff}
+html[data-theme=miko] :is(.chips button,.filters select){border:1px solid #111}
+html[data-theme=miko] .chips button:hover{background:#ffc98a55}
+html[data-theme=miko] .tile{border:1px solid var(--line)}
+html[data-theme=miko] .pic:not(.has){background:#faf6f1}
+html[data-theme=miko] .sheet{border:1px solid var(--line)}
+html[data-theme=miko] .layout main{border:1px solid var(--line)}
+html[data-theme=miko] footer a{color:#d90a0a}
+@media(max-width:600px){html[data-theme=miko] #home::before{width:84px;height:84px}}
+@media(max-width:600px){html[data-theme=miko] #home::before{width:78px;height:78px}html[data-theme=miko] header :is(a,button){font-size:.88rem;padding-inline:8px}}

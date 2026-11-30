@@ -35,10 +35,31 @@ h1{font-size:clamp(3.8rem,17vw,7rem);color:var(--gold);cursor:pointer}
 footer{text-align:center;color:var(--soft);font-size:.85rem;padding-block:14px;position:relative;z-index:1}
 .fold{position:fixed;width:clamp(90px,22vw,280px);pointer-events:none}
 .fold.l{left:-4vw;top:-4vw;transform:rotate(-15deg)}.fold.r{right:-4vw;bottom:-4vw;transform:rotate(160deg)}
-.searching main{justify-content:flex-start;max-width:760px;gap:14px;padding-bottom:20px}
 h1 rt{font-size:.26em;font-weight:500;letter-spacing:.05em;user-select:none}
-.searching h1{font-size:2.4rem}.searching .brand p,.searching .chips,.searching .fold{display:none}
-#results,#page{width:100%;background:var(--card);color:var(--ink);border-radius:18px;padding:18px;color-scheme:light}
+/* Recherche : logo et barre en haut à gauche, résultats en grille d'images */
+.searching .app{display:grid;grid-template-columns:auto minmax(0,640px) minmax(auto,1fr);grid-template-rows:auto auto 1fr auto;column-gap:18px;align-content:start}
+.searching main{display:contents}
+.searching .brand{grid-area:1/1;align-self:center}
+.searching .bar{grid-area:1/2;align-self:center;margin-block:10px}
+.searching header{grid-area:1/3;align-items:center;align-self:center;flex-wrap:nowrap;white-space:nowrap}
+.searching #results,.searching #page{grid-area:2/1/4/-1;align-self:start;margin-top:8px}
+.searching footer{grid-area:4/1/5/-1}
+.searching h1{font-size:2.2rem}.searching .brand p,.searching .chips,.searching .fold{display:none}
+@media(max-width:900px){.searching .app{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr auto}
+.searching header{grid-area:1/2;flex-wrap:wrap}.searching .bar{grid-area:2/1/3/-1;margin-block:0}.searching #results,.searching #page{grid-area:3/1/5/-1}.searching footer{grid-area:5/1/6/-1}}
+#results,#page{width:100%;min-width:0}
+.filters select{background:var(--card);border-radius:30px;color-scheme:light}
+#count{color:var(--soft);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;overflow:hidden;border-radius:14px;background:var(--card);color:var(--ink);line-height:1.4}
+.tile:hover{background:var(--card);box-shadow:0 0 0 3px var(--gold)}
+.pic{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f4ecdc}
+.pic.has{background:#000}
+.pic img{width:100%;height:100%;object-fit:contain}
+.pic svg{width:46%;opacity:.55}
+.pic small{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:20px;padding:1px 8px;font-size:.72rem}
+.info{display:flex;flex-direction:column;padding:8px 10px 10px;font-size:.8rem;color:var(--muted)}
+.info b{font:800 1rem "Shippori Mincho",serif;color:var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 select,.field input,.field textarea{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
 .result{display:block;width:100%;text-align:left;border-radius:8px;padding:12px 8px;border-bottom:1px solid var(--line)}
@@ -51,20 +72,27 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .field{display:flex;flex-direction:column;font-weight:700;font-size:.9rem}
 .primary{background:var(--gold);font-weight:700;padding:11px}
 @media(max-width:600px){footer{padding-inline:44px}.fold.r{width:64px;right:-18px;bottom:-14px}}
-.sheet-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-#page:not([hidden]){display:flex;flex-direction:column;gap:18px}
+.sheet{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;color-scheme:light}
+.sheet-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.cols>div{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+#page h4{margin:26px 0 10px;font:800 1.2rem "Shippori Mincho",serif;color:var(--gold)}
+#page h2{font-size:2rem}
 #page h3{margin:0 0 6px;font:800 1.05rem "Shippori Mincho",serif;border-bottom:2px solid var(--gold)}
 #page p{margin:0}#page a{overflow-wrap:anywhere}
-.photo{min-height:180px;display:flex;align-items:center;justify-content:center;background:#f4ecdc;border-radius:12px;overflow:hidden}
+.photo{min-height:220px;display:flex;align-items:center;justify-content:center;background:#f4ecdc;border-radius:12px;overflow:hidden}
 .cp{display:block;width:100%;max-width:420px;margin:6px auto}
-.photo img{max-height:340px;max-width:100%}
-.photo.has{background:#000}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:-10px}
+.photo img{max-height:70vh;max-width:100%}
+.photo.has{background:#000;min-height:min(420px,55vw)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:-8px}
 .thumbs button{width:76px;height:52px;padding:0;overflow:hidden;background:#000;border:2px solid transparent;border-radius:8px}
 .thumbs button[aria-pressed=true]{border-color:var(--gold)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 dialog{max-height:90vh}
 </style>
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <svg class="fold l" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg><svg class="fold r" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>
@@ -79,7 +107,7 @@ dialog{max-height:90vh}
       <select id="level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select>
       <select id="access" aria-label="Instructions"><option value="">All instructions</option><option>Free and legal</option><option>Book</option><option>To check</option></select>
     </div>
-    <p class="muted" id="count" aria-live="polite"></p><div id="list"></div>
+    <p id="count" aria-live="polite"></p><div id="list" class="grid"></div>
   </section>
   <section id="page" hidden></section>
 </main>
@@ -124,11 +152,22 @@ function setId(m){
 }
 models.forEach(setId);
 const slug=m=>"model-"+m.id;
+const FOLD='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>';
+function tile(m){
+  const b=el("button","","tile"),pic=el("span","","pic"),info=el("span","","info");
+  if(m.img){const i=el("img");i.src=m.img;i.alt="";i.loading="lazy";pic.classList.add("has");pic.append(i);if(m.more)pic.append(el("small",m.more.length+1+" photos"))}
+  else pic.innerHTML=FOLD;
+  info.append(el("b",m.n),el("span","by "+m.d));
+  [[m.l,m.h],[m.p,m.s]].forEach(r=>{const t=r.filter(x=>x&&x!=="Not specified").join(" · ");if(t)info.append(el("span",t))});
+  b.type="button";b.append(pic,info);b.onclick=()=>sheet(m);return b;
+}
+// Suggestions : d'abord même créateur, puis même niveau.
+const similar=m=>models.filter(x=>x!==m).map(x=>[x,(x.d===m.d?2:0)+(x.l===m.l?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(a=>a[0]);
 function renderResults(){
   view("results");const q=norm($("q").value.trim());
   const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value));
   $("count").textContent=r.length?r.length+" result(s)":"No result. Try another word or remove a filter.";
-  $("list").replaceChildren(...r.map(m=>{const b=el("button","","result");b.append(el("b",m.n),el("span",[m.d,m.l,m.p,m.a].filter(Boolean).join(" · ")));b.onclick=()=>sheet(m);return b}));
+  $("list").replaceChildren(...r.map(tile));
 }
 const reset=()=>{$("q").value="";$("level").value="";$("access").value=""};
 function route(){
@@ -142,7 +181,7 @@ function go(h){
 function search(){go("results")}
 const sheet=m=>go(slug(m));
 function renderSheet(m){
-  view("page");
+  view("page");scrollTo(0,0);
   const top=el("div","","sheet-top"),back=el("button","← Back to results"),copy=el("button","Copy link");
   back.onclick=search;
   copy.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>copy.textContent="Link copied",()=>copy.textContent="Copy the address bar");
@@ -163,10 +202,15 @@ function renderSheet(m){
   if(m.cp){const l=el("a"),i=el("img","","cp");l.href=m.cp;l.target="_blank";i.src=m.cp;i.alt="Crease pattern of "+m.n;l.append(i);learn.append(el("p","Crease pattern by "+m.d,"muted"),l)}
   const tips=el("div");tips.append(el("h3","Tips"),el("p",m.t||"No tip yet",m.t?"":"muted"));
   const folded=el("div");folded.append(el("h3","I folded it"),el("p","Photos from other folders will appear here once accounts exist.","muted"));
-  $("page").replaceChildren(top,photo,...(thumbs.children.length?[thumbs]:[]),head,
+  const left=el("div"),right=el("div"),cols=el("div","","cols"),card=el("div","","sheet"),more=el("div","","grid");
+  left.append(photo,...(thumbs.children.length?[thumbs]:[]),learn);
+  right.append(head,
     block("Folding",[["Level",m.l],["Time",m.h],...(m.c>1?[["Sheets",m.c]]:[])]),
     block("Paper",[["Type",m.p],["Starting size",m.s],...(m.f?[["Finished size",m.f]]:[])]),
-    learn,tips,folded);
+    tips,folded);
+  cols.append(left,right);card.append(top,cols);
+  more.append(...similar(m).map(tile));
+  $("page").replaceChildren(card,el("h4","More origami"),more);
 }
 $("search").onsubmit=e=>{e.preventDefault();search()};
 $("q").oninput=search;$("level").onchange=search;$("access").onchange=search;
