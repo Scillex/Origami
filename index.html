@@ -48,6 +48,13 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .field{display:flex;flex-direction:column;font-weight:700;font-size:.9rem}
 .primary{background:var(--gold);font-weight:700;padding:11px}
 @media(max-width:600px){footer{padding-inline:44px}.fold.r{width:64px;right:-18px;bottom:-14px}}
+.sheet-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#page:not([hidden]){display:flex;flex-direction:column;gap:18px}
+#page h3{margin:0 0 6px;font:800 1.05rem "Shippori Mincho",serif;border-bottom:2px solid var(--gold)}
+#page p{margin:0}#page a{overflow-wrap:anywhere}
+.photo{min-height:180px;display:flex;align-items:center;justify-content:center;background:#f4ecdc;border-radius:12px;overflow:hidden}
+.photo img{max-height:340px;max-width:100%}
+dialog{max-height:90vh}
 </style>
 </head>
 <body>
@@ -77,6 +84,11 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
     <label class="field">Name*<input id="f_name" required pattern=".*\S.*" placeholder="Ryujin 3.5"></label>
     <div id="dup" aria-live="polite"></div>
     <label class="field">Designer*<input id="f_designer" required pattern=".*\S.*" placeholder="Satoshi Kamiya"></label>
+    <label class="field">Level<select id="f_level"><option>Not rated</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select></label>
+    <label class="field">Folding time<input id="f_time" placeholder="3 hours"></label>
+    <label class="field">Number of sheets<input id="f_sheets" type="number" min="1"></label>
+    <label class="field">Finished size (cm)<input id="f_final" type="number" min="1" step="0.5"></label>
+    <label class="field">Your own photo of the folded model<input id="f_photo" type="file" accept="image/*"></label>
     <label class="field">Recommended paper<input id="f_paper" placeholder="Tissue foil"></label>
     <label class="field">Paper size (cm)<input id="f_size" type="number" min="1" max="300"></label>
     <label class="field">Official link to tutorial or diagram<input id="f_link" type="url" placeholder="https://"></label>
@@ -88,9 +100,9 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 <script>
 const $=id=>document.getElementById(id);
 const models=[
- {k:"tsuru grue",n:"Crane (orizuru)",d:"Traditional",l:"Beginner",p:"Kami",s:"15 cm",a:"Free and legal",t:"Crease the bird base firmly before opening it."},
- {k:"boite",n:"Masu box",d:"Traditional",l:"Beginner",p:"Slightly thick paper",s:"20 cm",a:"Free and legal",t:"Precise first folds decide the final shape."},
- {k:"grenouille",n:"Jumping frog",d:"Traditional",l:"Beginner",p:"Thin card",s:"Card-sized rectangle",a:"Free and legal",t:"Stiffer paper jumps better."},
+ {k:"tsuru grue",n:"Crane (orizuru)",d:"Traditional",l:"Beginner",c:"1",p:"Kami",s:"15 cm",a:"Free and legal",t:"Crease the bird base firmly before opening it."},
+ {k:"boite",n:"Masu box",d:"Traditional",l:"Beginner",c:"1",p:"Slightly thick paper",s:"20 cm",a:"Free and legal",t:"Precise first folds decide the final shape."},
+ {k:"grenouille",n:"Jumping frog",d:"Traditional",l:"Beginner",c:"1",p:"Thin card",s:"Card-sized rectangle",a:"Free and legal",t:"Stiffer paper jumps better."},
  {n:"Example dragon (fictional)",d:"Fictional designer",l:"Complex",p:"Tissue foil",s:"50 cm",a:"Book",t:"Shows how a book reference (title, page, ISBN) would appear."}
 ];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -100,22 +112,48 @@ function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<
   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
 function match(m,q){const t=norm([m.n,m.d,m.p,m.k||""].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
 function view(name){$("results").hidden=name!=="results";$("page").hidden=name!=="page";$("app").classList.toggle("searching",name!=="home");document.body.classList.toggle("searching",name!=="home")}
-function search(){
+const slug=m=>"model-"+norm(m.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+(models.indexOf(m)>3?"-"+models.indexOf(m):"");
+function renderResults(){
   view("results");const q=norm($("q").value.trim());
   const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value));
   $("count").textContent=r.length?r.length+" result(s)":"No result. Try another word or remove a filter.";
   $("list").replaceChildren(...r.map(m=>{const b=el("button","","result");b.append(el("b",m.n),el("span",[m.d,m.l,m.p,m.a].join(" · ")));b.onclick=()=>sheet(m);return b}));
 }
-function sheet(m){
-  view("page");const back=el("button","← Back to results");back.onclick=search;const dl=el("dl");
-  [["Designer",m.d],["Level",m.l],["Paper",m.p],["Size",m.s],["Instructions",m.a]].forEach(([k,v])=>dl.append(el("dt",k),el("dd",v)));
-  $("page").replaceChildren(back,el("h2",m.n),dl,el("p",m.t));
-  if(m.u){const a=el("a",m.u);a.href=m.u;a.target="_blank";a.rel="noopener";$("page").append(a)}
-}
 const reset=()=>{$("q").value="";$("level").value="";$("access").value=""};
+function route(){
+  const h=location.hash.slice(1),m=models.find(x=>slug(x)===h);
+  if(m)renderSheet(m);else if(h==="results")renderResults();else{reset();view("home")}
+}
+function go(h){
+  if(location.hash.slice(1)!==h)history.pushState(null,"",h?"#"+h:location.pathname+location.search);
+  route();
+}
+function search(){go("results")}
+const sheet=m=>go(slug(m));
+function renderSheet(m){
+  view("page");
+  const top=el("div","","sheet-top"),back=el("button","← Back to results"),copy=el("button","Copy link");
+  back.onclick=search;
+  copy.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>copy.textContent="Link copied",()=>copy.textContent="Copy the address bar");
+  top.append(back,copy);
+  const photo=el("div","","photo");
+  if(m.img){const i=el("img");i.src=m.img;i.alt="Folded "+m.n;photo.append(i)}else photo.append(el("span","No photo yet","muted"));
+  const head=el("div");head.append(el("h2",m.n),el("p","by "+m.d,"muted"));
+  if(m.k)head.append(el("p","Also known as: "+m.k.split(" ").join(", "),"muted"));
+  const block=(title,rows)=>{const sec=el("div"),dl=el("dl");rows.forEach(([k,v])=>dl.append(el("dt",k),el("dd",v||"Not filled in yet",v?"":"muted")));sec.append(el("h3",title),dl);return sec};
+  const learn=block("Where to learn it",[["Instructions",m.a]]);
+  if(m.u){const x=el("a",m.u);x.href=m.u;x.target="_blank";x.rel="noopener";learn.append(x)}
+  const tips=el("div");tips.append(el("h3","Tips"),el("p",m.t||"No tip yet",m.t?"":"muted"));
+  const folded=el("div");folded.append(el("h3","I folded it"),el("p","Photos from other folders will appear here once accounts exist.","muted"));
+  $("page").replaceChildren(top,photo,head,
+    block("Folding",[["Level",m.l],["Time",m.h],["Sheets",m.c]]),
+    block("Paper",[["Type",m.p],["Starting size",m.s],["Finished size",m.f]]),
+    learn,tips,folded);
+}
 $("search").onsubmit=e=>{e.preventDefault();search()};
 $("q").oninput=search;$("level").onchange=search;$("access").onchange=search;
-$("home").onclick=()=>{reset();view("home")};
+$("home").onclick=()=>go("");
+window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
 $("home").onkeydown=e=>{if(e.key==="Enter")$("home").click()};
 document.querySelector("[data-level]").onclick=()=>{reset();$("level").value="Beginner";search()};
 $("random").onclick=()=>{const r=models.filter(m=>m.d!=="Fictional designer");sheet(r[Math.floor(Math.random()*r.length)])};
@@ -133,11 +171,12 @@ $("addform").onsubmit=e=>{
   const v=i=>$(i).value.trim();
   if(!v("f_name")||!v("f_designer"))return;
   const u=/^https?:\/\//.test(v("f_link"))?v("f_link"):"";
-  const m={n:v("f_name"),d:v("f_designer"),l:"Not rated",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
+  const m={n:v("f_name"),d:v("f_designer"),l:v("f_level"),h:v("f_time"),c:v("f_sheets"),f:v("f_final")?v("f_final")+" cm":"",img:$("f_photo").files[0]?URL.createObjectURL($("f_photo").files[0]):"",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
   models.push(m);$("dlg").close();e.target.reset();$("dup").replaceChildren();sheet(m);
 };
 $("f_name").oninput=()=>{const q=norm($("f_name").value.trim());const r=q.length>2?models.filter(m=>match(m,q)):[];
   $("dup").replaceChildren(...(r.length?[el("span","Already listed? ","muted"),...r.map(m=>{const b=el("button",m.n);b.type="button";b.onclick=()=>{$("dlg").close();sheet(m)};return b})]:[]))};
+route();
 </script>
 </body>
 </html>

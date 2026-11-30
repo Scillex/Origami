@@ -18,6 +18,7 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 
 ## État actuel
 Maquette statique : recherche tolérante aux fautes, fiches d'exemple, ajout non enregistré, soutien factice.
+Fait : bouton retour, une adresse par fiche (#model-nom), fiche détaillée avec photo, temps, feuilles et tailles.
 
 ## Idées à construire
 1. Fiche modèle : photo, créateur, niveau, temps, feuilles, papier, tailles, sources, conseils.
@@ -29,7 +30,7 @@ Maquette statique : recherche tolérante aux fautes, fiches d'exemple, ajout non
 ## À régler avant le lancement
 - Public mondial : confidentialité, conditions, âge minimum (à faire vérifier), signalement et retrait.
 - Choisir la licence du code et celle des contributions ; choisir un nom en alphabet latin.
-- Le bouton retour du navigateur quitte le site ; chaque fiche doit avoir sa propre adresse.
+- Les modèles ajoutés (et leur photo) disparaissent au rechargement : il faut une base de données.
 
 ## Méthode
 Proposer un plan court avant de coder, avancer par petites étapes testables.
