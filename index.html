@@ -53,7 +53,7 @@ h1 rt{font-size:.26em;font-weight:500;letter-spacing:.05em;user-select:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;overflow:hidden;border-radius:14px;background:var(--card);color:var(--ink);line-height:1.4}
 .tile:hover{background:var(--card);box-shadow:0 0 0 3px var(--gold)}
-.pic{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f4ecdc}
+.pic{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#f4ecdc}
 .pic.has{background:#000}
 .pic img{width:100%;height:100%;object-fit:contain}
 .pic svg{width:46%;opacity:.55}
@@ -78,7 +78,21 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .cols>div{display:flex;flex-direction:column;gap:18px;min-width:0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 #page h4{margin:26px 0 10px;font:800 1.2rem "Shippori Mincho",serif;color:var(--gold)}
-#page h2{font-size:2rem}
+#page h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+.head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.by{color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{border:1px solid var(--gold);border-radius:30px;padding:2px 12px;font-size:.82rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center;background:color-mix(in srgb,var(--gold) 11%,var(--card));border-radius:14px;padding:10px 14px;line-height:1.35}
+.stat svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.stat small{color:var(--muted);font-size:.75rem}.stat b{overflow-wrap:anywhere}
+.panel{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
+#page .panel h3{border:0;margin:0 0 10px;font-size:1rem}
+.panel.tip{border:0;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--card))}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#000}
+a.video img{width:100%;height:100%;object-fit:cover;opacity:.8}
+a.video span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#000c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
 #page h3{margin:0 0 6px;font:800 1.05rem "Shippori Mincho",serif;border-bottom:2px solid var(--gold)}
 #page p{margin:0}#page a{overflow-wrap:anywhere}
 .photo{min-height:220px;display:flex;align-items:center;justify-content:center;background:#f4ecdc;border-radius:12px;overflow:hidden}
@@ -102,6 +116,7 @@ dialog{max-height:90vh}
   <div class="brand"><h1 id="home" tabindex="0" lang="ja"><ruby>折<rt>お</rt></ruby>り<ruby>紙<rt>がみ</rt></ruby></h1><p>The origami search engine</p></div>
   <form class="bar" id="search" role="search"><input id="q" placeholder="Crane, tsuru, frog…" aria-label="Search origami models" autocomplete="off"><button>Search</button></form>
   <div class="chips"><button data-level="Beginner">Easy models</button><button id="random">Surprise me</button></div>
+  <div class="showcase" id="showcase" aria-label="Featured models"></div>
   <section id="results" hidden>
     <div class="filters">
       <select id="level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select>
@@ -155,7 +170,7 @@ const slug=m=>"model-"+m.id;
 const FOLD='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>';
 function tile(m){
   const b=el("button","","tile"),pic=el("span","","pic"),info=el("span","","info");
-  if(m.img){const i=el("img");i.src=m.img;i.alt="";i.loading="lazy";pic.classList.add("has");pic.append(i);if(m.more)pic.append(el("small",m.more.length+1+" photos"))}
+  if(m.img){const i=el("img");i.src=m.th||m.img;i.alt="";i.loading="lazy";pic.classList.add("has");if(m.bg)pic.style.background=m.bg;pic.append(i);if(m.more)pic.append(el("small",m.more.length+1+" photos"))}
   else pic.innerHTML=FOLD;
   info.append(el("b",m.n),el("span","by "+m.d));
   [[m.l,m.h],[m.p,m.s]].forEach(r=>{const t=r.filter(x=>x&&x!=="Not specified").join(" · ");if(t)info.append(el("span",t))});
@@ -180,6 +195,28 @@ function go(h){
 }
 function search(){go("results")}
 const sheet=m=>go(slug(m));
+const ICONS={
+  Time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  Paper:'<path d="M5 3h10l4 4v14H5zM15 3v4h4"/>',
+  "Starting size":'<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  Sheets:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  "Finished size":'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>'};
+function stat(label,value){const d=el("div","","stat");d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[label]+'</svg>';d.append(el("small",label),el("b",value));return d}
+function panel(title,...kids){const s=el("section","","panel");s.append(el("h3",title),...kids);return s}
+function link(url,text){const a=el("a",text);a.href=url;a.target="_blank";a.rel="noopener";return a}
+// Vidéo YouTube intégrée. YouTube refuse la lecture intégrée depuis un fichier ouvert sur l'ordinateur.
+function video(m){
+  const r=/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(m.u);
+  if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(m.u)||!r)return panel("Where to learn it",link(m.u,m.u));
+  const id=r[1],t=(/[?&]t=(\d+)/.exec(m.u)||[])[1]||0;
+  if(location.protocol==="file:"){
+    const a=link(m.u,""),i=el("img");a.className="video";a.setAttribute("aria-label","Watch the video on YouTube");i.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";i.alt="";a.append(i,el("span","▶"));
+    return panel("Video",a,el("p","The player works once the site is online. Click to watch on YouTube.","muted"));
+  }
+  const f=el("iframe","","video");f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&start="+t;f.title="Video: "+m.n;f.loading="lazy";
+  f.referrerPolicy="strict-origin-when-cross-origin";f.allow="encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+  return panel("Video",f,link(m.u,"Open on YouTube"));
+}
 function renderSheet(m){
   view("page");scrollTo(0,0);
   const top=el("div","","sheet-top"),back=el("button","← Back to results"),copy=el("button","Copy link");
@@ -189,26 +226,26 @@ function renderSheet(m){
   const photo=el("div","","photo");
   const thumbs=el("div","","thumbs");
   if(m.img){
-    const main=el("img");main.src=m.img;main.alt="Folded "+m.n;photo.append(main);photo.classList.add("has");
+    const main=el("img");main.src=m.img;main.alt="Folded "+m.n;photo.append(main);photo.classList.add("has");if(m.bg)photo.style.background=m.bg;
     if(m.more)[m.img,...m.more].forEach((src,n)=>{
       const b=el("button"),i=el("img");b.type="button";b.setAttribute("aria-label","Photo "+(n+1));b.setAttribute("aria-pressed",n===0);i.src=src;i.alt="";b.append(i);
       b.onclick=()=>{main.src=src;[...thumbs.children].forEach(x=>x.setAttribute("aria-pressed",x===b))};thumbs.append(b)});
   }else photo.append(el("span","No photo yet","muted"));
-  const head=el("div");head.append(el("h2",m.n),el("p","by "+m.d,"muted"));
-  if(m.k)head.append(el("p","Also known as: "+m.k.split(" ").join(", "),"muted"));
-  const block=(title,rows)=>{const sec=el("div"),dl=el("dl");rows.forEach(([k,v])=>dl.append(el("dt",k),el("dd",v||"Not filled in yet",v?"":"muted")));sec.append(el("h3",title),dl);return sec};
-  const learn=block("Where to learn it",[["Instructions",m.a]]);
-  if(m.u){const x=el("a",/youtu/.test(m.u)?"Watch the video tutorial":m.u);x.href=m.u;x.target="_blank";x.rel="noopener";learn.append(x)}
-  if(m.cp){const l=el("a"),i=el("img","","cp");l.href=m.cp;l.target="_blank";i.src=m.cp;i.alt="Crease pattern of "+m.n;l.append(i);learn.append(el("p","Crease pattern by "+m.d,"muted"),l)}
-  const tips=el("div");tips.append(el("h3","Tips"),el("p",m.t||"No tip yet",m.t?"":"muted"));
-  const folded=el("div");folded.append(el("h3","I folded it"),el("p","Photos from other folders will appear here once accounts exist.","muted"));
+  const known=v=>v&&v!=="Not specified"&&v!=="Not rated";
+  const head=el("div","","head"),badges=el("div","","badges"),stats=el("div","","stats");
+  head.append(el("h2",m.n),el("p","by "+m.d+(m.ph&&m.ph!==m.d?" · folded and photographed by "+m.ph:""),"by"));
+  [m.l,m.a!=="To check"?m.a+(m.a==="Book"?"":" instructions"):""].filter(known).forEach(v=>badges.append(el("span",v,"badge")));
+  [["Time",m.h],["Paper",m.p],["Starting size",m.s],["Sheets",m.c>1?m.c:""],["Finished size",m.f]].forEach(([k,v])=>{if(known(v))stats.append(stat(k,v))});
+  head.append(badges,stats);
   const left=el("div"),right=el("div"),cols=el("div","","cols"),card=el("div","","sheet"),more=el("div","","grid");
-  left.append(photo,...(thumbs.children.length?[thumbs]:[]),learn);
-  right.append(head,
-    block("Folding",[["Level",m.l],["Time",m.h],...(m.c>1?[["Sheets",m.c]]:[])]),
-    block("Paper",[["Type",m.p],["Starting size",m.s],...(m.f?[["Finished size",m.f]]:[])]),
-    tips,folded);
-  cols.append(left,right);card.append(top,cols);
+  left.append(photo,...(thumbs.children.length?[thumbs]:[]));
+  if(m.u)left.append(video(m));
+  if(m.t){const t=panel("Folding tip",el("p",m.t));t.classList.add("tip");right.append(t)}
+  if(m.cp){const a=link(m.cp,""),i=el("img","","cp");i.src=m.cp;i.alt="Crease pattern of "+m.n;a.append(i);right.append(panel("Crease pattern",a,el("p","By "+m.d+". Click to enlarge.","muted")))}
+  if(m.k)right.append(panel("Also known as",el("p",m.k.split(" ").join(", "))));
+  if(!stats.children.length&&!m.t)right.append(panel("Details",el("p","Folding details are coming soon.","muted")));
+  right.append(panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));
+  cols.append(left,right);card.append(top,head,cols);
   more.append(...similar(m).map(tile));
   $("page").replaceChildren(card,el("h4","More origami"),more);
 }
@@ -236,6 +273,8 @@ $("addform").onsubmit=e=>{
 };
 $("f_name").oninput=()=>{const q=norm($("f_name").value.trim());const r=q.length>2?models.filter(m=>match(m,q)):[];
   $("dup").replaceChildren(...(r.length?[el("span","Already listed? ","muted"),...r.map(m=>{const b=el("button",m.n);b.type="button";b.onclick=()=>{$("dlg").close();sheet(m)};return b})]:[]))};
+// Vitrine de l'accueil (style Studio) : les premiers modèles qui ont une photo.
+$("showcase").replaceChildren(...models.filter(m=>m.img).slice(0,4).map(tile));
 route();
 </script>
 </body>

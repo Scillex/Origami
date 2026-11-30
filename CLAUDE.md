@@ -11,12 +11,14 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 - Interface en anglais. Maquette de référence : index.html (à placer dans le dépôt).
 - Ancien projet : https://github.com/Scillex/Origami
 
-- Trois styles au choix (themes.css, theme.js) : Miko (par défaut : blanc, noir, rouge, logo champignon de la chaîne YouTube MIKO, police Courier), Kawaii (jaune), Dark (brun chaud). Vérifier les trois à chaque changement visuel.
+- Quatre styles au choix (themes.css, theme.js) : Studio est la vitrine du site (par défaut : clair, professionnel, bleu indigo, photos des modèles sur l'accueil ; images/studio.svg). Alternatives : Dawn et Night (paysage en origami), Kawaii (jaune, ne pas le changer). Le style « papier kraft » a été rejeté. Vérifier les quatre à chaque changement visuel.
+- Vidéos YouTube intégrées dans la fiche (le lecteur ne marche qu'en ligne, pas en file://).
 - Résultats en grille d'images, grande page par modèle avec suggestions.
 
 ## Règles sur les droits
 - Aucun diagramme ni crease pattern publié sans autorisation ou licence qui le permet ; sinon un lien officiel.
 - Créateurs crédités, signalement et retrait possibles.
+- Modèle d'un autre créateur : photo de son propre pliage avec crédit ; ni diagramme ni crease pattern ; vidéo montrant les étapes seulement avec son accord (le crédit ne remplace pas l'accord).
 - Recherche et lecture gratuites, sans compte.
 
 ## État actuel
