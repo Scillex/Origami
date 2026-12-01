@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>折り紙 Origami</title>
+<meta name="description" content="A free origami search engine: find a model, see who designed it and where to learn it.">
+<meta property="og:type" content="website"><meta property="og:title" content="折り紙 Origami">
+<meta property="og:description" content="A free origami search engine: find a model, see who designed it and where to learn it.">
+<meta property="og:image" content="https://scillex.github.io/Origami/photos/whale-skeleton-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 /* Un seul écran indigo, recherche au centre. Un seul thème, voulu. */
 :root{--bg:#1f2a52;--fg:#fff;--soft:#c5cbe0;--gold:#f0c370;--card:#fffdf9;--ink:#1f2a52;--muted:#5d6580;--line:#e4dccb;color-scheme:dark}
@@ -95,6 +101,7 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .panel{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
 #page .panel h3{border:0;margin:0 0 10px;font-size:1rem}
 .panel.tip{border:0;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--card))}
+.report{font-size:.85rem}
 .vthumb{display:flex;align-items:center;gap:12px;width:100%;padding:0;text-align:left;color:inherit;text-decoration:none;border-radius:10px;background:none}
 .vthumb .t{position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
 .vthumb .t img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
@@ -133,13 +140,13 @@ dialog{max-height:90vh}
     <div class="cats" id="cats" role="group" aria-label="Category"></div>
     <div class="filters">
       <select id="level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select>
-      <select id="access" aria-label="Instructions"><option value="">All instructions</option><option>Free and legal</option><option>Book</option><option>To check</option></select>
+      <select id="access" aria-label="Instructions"><option value="">All instructions</option><option>Free and legal</option><option>Book</option><option value="To check">Not verified yet</option></select>
     </div>
     <p id="count" aria-live="polite"></p><div id="list" class="grid"></div>
   </section>
   <section id="page" hidden></section>
 </main>
-<footer>Free and made for the community</footer>
+<footer>Free and made for the community · <a href="https://github.com/Scillex/Origami/issues/new" target="_blank" rel="noopener">Report a problem</a></footer>
 </div>
 <dialog id="infobox"><div id="info"></div></dialog>
 <script src="models.js"></script>
@@ -230,7 +237,7 @@ function renderSheet(m){
   view("page");scrollTo(0,0);
   const top=el("div","","sheet-top"),back=el("button","← Back to results"),copy=el("button","Copy link");
   back.onclick=search;
-  copy.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>copy.textContent="Link copied",()=>copy.textContent="Copy the address bar");
+  copy.onclick=()=>navigator.clipboard.writeText(location.protocol==="file:"?location.href:new URL("m/"+m.id+".html",location.href).href).then(()=>copy.textContent="Link copied",()=>copy.textContent="Copy the address bar");
   top.append(back,copy);
   const photo=el("div","","photo");
   const thumbs=el("div","","thumbs");
@@ -255,6 +262,8 @@ function renderSheet(m){
   if(!stats.children.length&&!m.t)right.append(panel("Details",el("p","Folding details are coming soon.","muted")));
   if(m.u)right.append(video(m));
   right.append(panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));
+  const rp=el("p","","muted report");rp.append("A mistake, or a designer asking for a change or removal? ");
+  rp.append(link("https://github.com/Scillex/Origami/issues/new?title="+encodeURIComponent("Report: "+m.n+" ("+m.d+")")+"&body="+encodeURIComponent("Page: "+location.href+"\n\nWhat should be changed?\n"),"Report it"));right.append(rp);
   cols.append(left,right);card.append(top,head,cols);
   more.append(...similar(m).map(tile));
   $("page").replaceChildren(card,el("h4","More origami"),more);

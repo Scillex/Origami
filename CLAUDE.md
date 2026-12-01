@@ -46,3 +46,8 @@ Pages de lecture : beginners.html et history.html (style : pages.css). Vérifier
 
 ## Méthode
 Proposer un plan court avant de coder, avancer par petites étapes testables.
+
+## Pages de modèles et polices (déc. 2026)
+- `m/<id>.html`, `sitemap.xml`, `robots.txt` sont GÉNÉRÉS : après tout changement de `models.js`, relancer `node tools/build-pages.js` (adresse publique = `BASE` dans ce script).
+- Polices hébergées dans `fonts/` (licence OFL, voir `fonts/licenses.txt`) : plus aucun appel à Google Fonts.
+- Bouton « Copy link » = adresse de la page `m/<id>.html` ; lien « Report it » = nouvelle issue GitHub préremplie.

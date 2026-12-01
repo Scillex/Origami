@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scillex.github.io/Origami/sitemap.xml
