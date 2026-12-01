@@ -11,6 +11,8 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 - Interface en anglais. Maquette de référence : index.html (à placer dans le dépôt).
 - Ancien projet : https://github.com/Scillex/Origami
 
+- Catégories (champ cat dans models.js) : boutons au-dessus des résultats.
+- « + Add a model » affiche « Coming soon » tant qu'il n'y a pas de base de données (ancien formulaire dans l'historique Git).
 - Les vignettes d'accueil sont présentes dans les quatre styles ; ordre : Studio, Kawaii, Dawn, Night.
 - Noms des modèles affichés selon la langue du navigateur (champ names dans models.js).
 - Pages de lecture : le sommaire met en évidence la section lue (toc.js).

@@ -61,6 +61,11 @@ h1 rt{font-size:.26em;font-weight:500;letter-spacing:.05em;user-select:none}
 .info{display:flex;flex-direction:column;padding:8px 10px 10px;font-size:.8rem;color:var(--muted)}
 .info b{font:800 1rem "Shippori Mincho",serif;color:var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cats button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.88rem;padding:4px 14px}
+.cats button small{opacity:.65;margin-left:6px}
+html body .cats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+@media(max-width:600px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
 select,.field input,.field textarea{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
 .result{display:block;width:100%;text-align:left;border-radius:8px;padding:12px 8px;border-bottom:1px solid var(--line)}
 .result b{display:block;font:800 1.15rem "Shippori Mincho",serif}
@@ -111,13 +116,14 @@ dialog{max-height:90vh}
 <body>
 <svg class="fold l" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg><svg class="fold r" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>
 <div class="app" id="app">
-<header><a href="beginners.html">Beginners</a><a href="history.html">History</a><button data-i="about">About</button><button class="add" id="add">+ Add a model</button></header>
+<header><a href="beginners.html">Beginners</a><a href="history.html">History</a><button data-i="about">About</button><button class="add" data-i="add">+ Add a model</button></header>
 <main>
   <div class="brand"><h1 id="home" tabindex="0" lang="ja"><ruby>折<rt>お</rt></ruby>り<ruby>紙<rt>がみ</rt></ruby></h1><p>The origami search engine</p></div>
   <form class="bar" id="search" role="search"><input id="q" placeholder="Crane, tsuru, frog…" aria-label="Search origami models" autocomplete="off"><button>Search</button></form>
-  <div class="chips"><button data-level="Beginner">Easy models</button><button id="random">Surprise me</button></div>
+  <div class="chips"><button data-level="Beginner">Easy models</button><button id="browse">Categories</button><button id="random">Surprise me</button></div>
   <div class="showcase" id="showcase" aria-label="Featured models"></div>
   <section id="results" hidden>
+    <div class="cats" id="cats" role="group" aria-label="Category"></div>
     <div class="filters">
       <select id="level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select>
       <select id="access" aria-label="Instructions"><option value="">All instructions</option><option>Free and legal</option><option>Book</option><option>To check</option></select>
@@ -129,25 +135,6 @@ dialog{max-height:90vh}
 <footer>Free and made for the community · Mock-up with example entries</footer>
 </div>
 <dialog id="infobox"><div id="info"></div></dialog>
-<dialog id="dlg">
-  <form id="addform">
-    <h2>Add Origami</h2>
-    <p class="muted">Mock-up: your entry disappears when the page is reloaded.</p>
-    <label class="field">Name*<input id="f_name" required pattern=".*\S.*" placeholder="Ryujin 3.5"></label>
-    <div id="dup" aria-live="polite"></div>
-    <label class="field">Designer*<input id="f_designer" required pattern=".*\S.*" placeholder="Satoshi Kamiya"></label>
-    <label class="field">Level<select id="f_level"><option>Not rated</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select></label>
-    <label class="field">Folding time<input id="f_time" placeholder="3 hours"></label>
-    <label class="field">Number of sheets (if more than one)<input id="f_sheets" type="number" min="1"></label>
-    <label class="field">Your own photo of the folded model<input id="f_photo" type="file" accept="image/*"></label>
-    <label class="field">Recommended paper<input id="f_paper" placeholder="Tissue foil"></label>
-    <label class="field">Paper size (cm)<input id="f_size" type="number" min="1" max="300"></label>
-    <label class="field">Official link to tutorial or diagram<input id="f_link" type="url" placeholder="https://"></label>
-    <label class="field">Tips<textarea id="f_tips" rows="3" maxlength="200"></textarea></label>
-    <button class="primary">Add Origami</button>
-    <button type="button" id="close">Close</button>
-  </form>
-</dialog>
 <script src="models.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -177,14 +164,23 @@ function tile(m){
   b.type="button";b.append(pic,info);b.onclick=()=>sheet(m);return b;
 }
 // Suggestions : d'abord même créateur, puis même niveau.
-const similar=m=>models.filter(x=>x!==m).map(x=>[x,(x.d===m.d?2:0)+(x.l===m.l?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(a=>a[0]);
+const similar=m=>models.filter(x=>x!==m).map(x=>[x,(x.d===m.d?2:0)+(x.cat&&x.cat===m.cat?3:0)+(x.l===m.l?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(a=>a[0]);
+// Catégories : boutons au-dessus des résultats.
+let category="";
+const CATS=["Dragons & legends","Dinosaurs","Sea life","Bugs","Mammals","Birds","Reptiles & frogs","Objects & more"];
+function renderCats(){
+  $("cats").replaceChildren(...["",...CATS].map(c=>{
+    const b=el("button",c||"All"),total=c?models.filter(m=>m.cat===c).length:models.length;
+    b.type="button";b.append(el("small",String(total)));b.setAttribute("aria-pressed",String(c===category));
+    b.onclick=()=>{category=c;search()};return b}));
+}
 function renderResults(){
-  view("results");const q=norm($("q").value.trim());
-  const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value));
+  view("results");renderCats();const q=norm($("q").value.trim());
+  const r=models.filter(m=>match(m,q)&&(!$("level").value||m.l===$("level").value)&&(!$("access").value||m.a===$("access").value)&&(!category||m.cat===category));
   $("count").textContent=r.length?r.length+" result(s)":"No result. Try another word or remove a filter.";
   $("list").replaceChildren(...r.map(tile));
 }
-const reset=()=>{$("q").value="";$("level").value="";$("access").value=""};
+const reset=()=>{category="";$("q").value="";$("level").value="";$("access").value=""};
 function route(){
   const h=location.hash.slice(1),m=models.find(x=>slug(x)===h);
   if(m)renderSheet(m);else if(h==="results")renderResults();else{reset();view("home")}
@@ -257,24 +253,15 @@ $("home").onclick=()=>go("");
 window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
 $("home").onkeydown=e=>{if(e.key==="Enter")$("home").click()};
 document.querySelector("[data-level]").onclick=()=>{reset();$("level").value="Beginner";search()};
+$("browse").onclick=()=>{reset();search()};
 $("random").onclick=()=>{const r=models.filter(m=>m.d!=="Fictional designer");sheet(r[Math.floor(Math.random()*r.length)])};
 const info={
+ add:["Coming soon","Adding your own models is not open yet. It will arrive with free accounts for contributors. Searching stays free and needs no account."],
  about:["A community project","Searching is free and needs no account. Designers are credited, and instructions are shared only with permission or linked. Optional support would help pay for hosting and for the time spent building the site."]};
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
   const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
   const extra=[];if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Mock-up: no donation page yet";extra.push(s)}
   $("info").replaceChildren(el("h2",t),el("p",p),...extra,c);$("infobox").showModal()});
-$("add").onclick=()=>$("dlg").showModal();$("close").onclick=()=>$("dlg").close();
-$("addform").onsubmit=e=>{
-  e.preventDefault();
-  const v=i=>$(i).value.trim();
-  if(!v("f_name")||!v("f_designer"))return;
-  const u=/^https?:\/\//.test(v("f_link"))?v("f_link"):"";
-  const m={n:v("f_name"),d:v("f_designer"),l:v("f_level"),h:v("f_time"),c:v("f_sheets"),img:$("f_photo").files[0]?URL.createObjectURL($("f_photo").files[0]):"",p:v("f_paper")||"Not specified",s:v("f_size")?v("f_size")+" cm":"Not specified",a:"To check",t:v("f_tips"),u};
-  models.push(m);setId(m);$("dlg").close();e.target.reset();$("dup").replaceChildren();sheet(m);
-};
-$("f_name").oninput=()=>{const q=norm($("f_name").value.trim());const r=q.length>2?models.filter(m=>match(m,q)):[];
-  $("dup").replaceChildren(...(r.length?[el("span","Already listed? ","muted"),...r.map(m=>{const b=el("button",m.n);b.type="button";b.onclick=()=>{$("dlg").close();sheet(m)};return b})]:[]))};
 // Vitrine de l'accueil (style Studio) : les premiers modèles qui ont une photo.
 $("showcase").replaceChildren(...models.filter(m=>m.img).slice(0,4).map(tile));
 route();
