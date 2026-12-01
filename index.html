@@ -95,6 +95,13 @@ dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .panel{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
 #page .panel h3{border:0;margin:0 0 10px;font-size:1rem}
 .panel.tip{border:0;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--card))}
+.vthumb{display:flex;align-items:center;gap:12px;width:100%;padding:0;text-align:left;color:inherit;text-decoration:none;border-radius:10px;background:none}
+.vthumb .t{position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.vthumb .t img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
+.vthumb .t em{position:absolute;inset:0;margin:auto;width:30px;height:22px;border-radius:7px;background:#000c;color:#fff;font-style:normal;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+.vthumb b{display:block;font-size:.95rem}.vthumb small{display:block;color:var(--muted)}
+.vthumb:hover b{text-decoration:underline}
+.panel iframe.video{margin-bottom:8px}
 .video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#000}
 a.video img{width:100%;height:100%;object-fit:cover;opacity:.8}
 a.video span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#000c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
@@ -132,7 +139,7 @@ dialog{max-height:90vh}
   </section>
   <section id="page" hidden></section>
 </main>
-<footer>Free and made for the community · Mock-up with example entries</footer>
+<footer>Free and made for the community</footer>
 </div>
 <dialog id="infobox"><div id="info"></div></dialog>
 <script src="models.js"></script>
@@ -205,14 +212,19 @@ function link(url,text){const a=el("a",text);a.href=url;a.target="_blank";a.rel=
 function video(m){
   const r=/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(m.u);
   if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(m.u)||!r)return panel("Where to learn it",link(m.u,m.u));
-  const id=r[1],t=(/[?&]t=(\d+)/.exec(m.u)||[])[1]||0;
-  if(location.protocol==="file:"){
-    const a=link(m.u,""),i=el("img");a.className="video";a.setAttribute("aria-label","Watch the video on YouTube");i.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";i.alt="";a.append(i,el("span","▶"));
-    return panel("Video",a,el("p","The player works once the site is online. Click to watch on YouTube.","muted"));
-  }
-  const f=el("iframe","","video");f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&start="+t;f.title="Video: "+m.n;f.loading="lazy";
-  f.referrerPolicy="strict-origin-when-cross-origin";f.allow="encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
-  return panel("Video",f,link(m.u,"Open on YouTube"));
+  const id=r[1],t=(/[?&]t=(\d+)/.exec(m.u)||[])[1]||0,online=location.protocol!=="file:";
+  const inner=(x,label,sub)=>{const th=el("span","","t"),i=el("img");i.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";i.alt="";th.append(i,el("em","▶"));x.append(th);const tx=el("span");tx.append(el("b",label),el("small",sub));x.append(tx);return x};
+  // YouTube refuse la lecture intégrée depuis un fichier ouvert sur l'ordinateur : dans ce cas, simple lien.
+  const opener=online?el("button"):link(m.u,"");opener.className="vthumb";if(online)opener.type="button";
+  inner(opener,"Watch the video",online?"Plays here":"Opens on YouTube");
+  const p=panel("Video",opener);
+  if(online)opener.onclick=()=>{
+    const f=el("iframe","","video");f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1&start="+t;f.title="Video: "+m.n;
+    f.referrerPolicy="strict-origin-when-cross-origin";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+    opener.replaceWith(f);
+  };
+  p.append(link(m.u,"Open on YouTube"));
+  return p;
 }
 function renderSheet(m){
   view("page");scrollTo(0,0);
@@ -236,12 +248,12 @@ function renderSheet(m){
   head.append(badges,stats);
   const left=el("div"),right=el("div"),cols=el("div","","cols"),card=el("div","","sheet"),more=el("div","","grid");
   left.append(photo,...(thumbs.children.length?[thumbs]:[]));
-  if(m.u)left.append(video(m));
   if(m.t){const t=panel("Folding tip",el("p",m.t));t.classList.add("tip");right.append(t)}
   if(m.cp){const a=link(m.cp,""),i=el("img","","cp");i.src=m.cp;i.alt="Crease pattern of "+m.n;a.append(i);right.append(panel("Crease pattern",a,el("p","By "+m.d+". Click to enlarge.","muted")))}
   const lang=(navigator.language||"en").slice(0,2).toLowerCase(),local=m.names&&m.names[lang];
   if(local&&norm(local)!==norm(m.n)){const p=el("p",local);p.lang=lang;right.append(panel("Also known as",p))}
   if(!stats.children.length&&!m.t)right.append(panel("Details",el("p","Folding details are coming soon.","muted")));
+  if(m.u)right.append(video(m));
   right.append(panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));
   cols.append(left,right);card.append(top,head,cols);
   more.append(...similar(m).map(tile));
@@ -254,13 +266,13 @@ window.addEventListener("popstate",route);window.addEventListener("hashchange",r
 $("home").onkeydown=e=>{if(e.key==="Enter")$("home").click()};
 document.querySelector("[data-level]").onclick=()=>{reset();$("level").value="Beginner";search()};
 $("browse").onclick=()=>{reset();search()};
-$("random").onclick=()=>{const r=models.filter(m=>m.d!=="Fictional designer");sheet(r[Math.floor(Math.random()*r.length)])};
+$("random").onclick=()=>{const r=models;sheet(r[Math.floor(Math.random()*r.length)])};
 const info={
  add:["Coming soon","Adding your own models is not open yet. It will arrive with free accounts for contributors. Searching stays free and needs no account."],
  about:["A community project","Searching is free and needs no account. Designers are credited, and instructions are shared only with permission or linked. Optional support would help pay for hosting and for the time spent building the site."]};
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
   const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
-  const extra=[];if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Mock-up: no donation page yet";extra.push(s)}
+  const extra=[];if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Coming soon";extra.push(s)}
   $("info").replaceChildren(el("h2",t),el("p",p),...extra,c);$("infobox").showModal()});
 // Vitrine de l'accueil (style Studio) : les premiers modèles qui ont une photo.
 $("showcase").replaceChildren(...models.filter(m=>m.img).slice(0,4).map(tile));

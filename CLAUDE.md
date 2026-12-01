@@ -27,7 +27,7 @@ L'auteur du projet est plieur. Il ne code pas lui-même : expliquer les choix si
 - Recherche et lecture gratuites, sans compte.
 
 ## État actuel
-Maquette statique : recherche tolérante aux fautes, fiches d'exemple, ajout non enregistré, soutien factice.
+Site statique : 59 modèles avec photos et crédits, recherche tolérante aux fautes, catégories. Ajout par les visiteurs et soutien : pas encore ouverts (« Coming soon »).
 Fait : bouton retour, une adresse par fiche (#model-nom), fiche détaillée avec photo, temps, feuilles et tailles.
 Les modèles sont dans models.js (photos dans photos/, sans métadonnées ; crease patterns dans diagrams/).
 Pages de lecture : beginners.html et history.html (style : pages.css). Vérifier les faits et citer les sources.
@@ -42,7 +42,7 @@ Pages de lecture : beginners.html et history.html (style : pages.css). Vérifier
 ## À régler avant le lancement
 - Public mondial : confidentialité, conditions, âge minimum (à faire vérifier), signalement et retrait.
 - Choisir la licence du code et celle des contributions ; choisir un nom en alphabet latin.
-- Les modèles ajoutés (et leur photo) disparaissent au rechargement : il faut une base de données.
+- Pas d'ajout par les visiteurs sans base de données (Supabase envisagé).
 
 ## Méthode
 Proposer un plan court avant de coder, avancer par petites étapes testables.
