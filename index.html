@@ -156,7 +156,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textCont
 function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));
   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
-function match(m,q){const t=norm([m.n,m.d,m.p,m.k||"",...Object.values(m.names||{})].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
+function match(m,q){const t=norm([m.n,m.d,m.p,m.k||"",m.bk||"",...Object.values(m.names||{})].join(" ")),w=t.split(/[^a-z0-9]+/);return q.split(/\s+/).every(x=>t.includes(x)||(x.length>3&&w.some(y=>dist(x,y)<=(x.length>6?2:1))))}
 function view(name){$("results").hidden=name!=="results";$("page").hidden=name!=="page";$("app").classList.toggle("searching",name!=="home");document.body.classList.toggle("searching",name!=="home")}
 function setId(m){
   if(m.id)return;
@@ -199,6 +199,7 @@ const ICONS={
   Time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   Paper:'<path d="M5 3h10l4 4v14H5zM15 3v4h4"/>',
   "Starting size":'<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  Book:'<path d="M4 5a3 3 0 013-2h13v15H7a3 3 0 00-3 3zM4 21V5M7 18v3h13"/>',
   Sheets:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
   "Finished size":'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>'};
 function stat(label,value){const d=el("div","","stat");d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[label]+'</svg>';d.append(el("small",label),el("b",value));return d}
@@ -235,7 +236,7 @@ function renderSheet(m){
   const head=el("div","","head"),badges=el("div","","badges"),stats=el("div","","stats");
   head.append(el("h2",m.n),el("p","by "+m.d+(m.ph&&m.ph!==m.d?" · folded and photographed by "+m.ph:""),"by"));
   [m.l,m.a!=="To check"?m.a+(m.a==="Book"?"":" instructions"):""].filter(known).forEach(v=>badges.append(el("span",v,"badge")));
-  [["Time",m.h],["Paper",m.p],["Starting size",m.s],["Sheets",m.c>1?m.c:""],["Finished size",m.f]].forEach(([k,v])=>{if(known(v))stats.append(stat(k,v))});
+  [["Time",m.h],["Paper",m.p],["Starting size",m.s],["Sheets",m.c>1?m.c:""],["Finished size",m.f],["Book",m.bk]].forEach(([k,v])=>{if(known(v))stats.append(stat(k,v))});
   head.append(badges,stats);
   const left=el("div"),right=el("div"),cols=el("div","","cols"),card=el("div","","sheet"),more=el("div","","grid");
   left.append(photo,...(thumbs.children.length?[thumbs]:[]));
