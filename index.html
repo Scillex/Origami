@@ -78,6 +78,7 @@ select,.field input,.field textarea{border:1px solid var(--line);border-radius:8
 .result span,.muted{color:var(--muted)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}dt{color:var(--muted)}dd{margin:0}
 dialog{border:0;border-radius:18px;width:min(520px,92vw);padding:24px;background:var(--card);color:var(--ink);color-scheme:light}
+#info p{margin:0}#info a{color:var(--gold)}#info button:not(.primary){background:none;border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--ink);font:inherit;cursor:pointer}
 dialog::backdrop{background:#0b1028aa}
 dialog form,#info{display:flex;flex-direction:column;gap:10px}
 .field{display:flex;flex-direction:column;font-weight:700;font-size:.9rem}
@@ -146,7 +147,7 @@ dialog{max-height:90vh}
   </section>
   <section id="page" hidden></section>
 </main>
-<footer>Free and made for the community · <a href="https://github.com/Scillex/Origami/issues/new" target="_blank" rel="noopener">Report a problem</a></footer>
+<footer>Free and made for the community · Made by <a href="https://www.youtube.com/@miko-art" target="_blank" rel="noopener">MIKO</a> · <a href="https://github.com/Scillex/Origami/issues/new" target="_blank" rel="noopener">Report a problem</a></footer>
 </div>
 <dialog id="infobox"><div id="info"></div></dialog>
 <script src="models.js"></script>
@@ -282,6 +283,7 @@ const info={
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
   const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
   const extra=[];if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Coming soon";extra.push(s)}
+  if(b.dataset.i==="about"){const w=el("p","Made by MIKO, who folds origami and shows the process on ");w.append(link("https://www.youtube.com/@miko-art","YouTube"),".");extra.unshift(w)}
   $("info").replaceChildren(el("h2",t),el("p",p),...extra,c);$("infobox").showModal()});
 // Vitrine de l'accueil (style Studio) : les premiers modèles qui ont une photo.
 $("showcase").replaceChildren(...models.filter(m=>m.img).slice(0,4).map(tile));

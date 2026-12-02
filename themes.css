@@ -4,9 +4,8 @@
 .themes{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:2px;padding:3px;border-radius:30px;background:#fffc;box-shadow:0 2px 10px #0004}
 .themes button{width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .themes button::before{content:"";width:18px;height:18px;border-radius:50%;border:1px solid #0004}
-.themes button[data-t=light]::before{background:linear-gradient(135deg,#cfd8f6 50%,#ffb866 50%)}
+.themes button[data-t=daynight]::before{background:linear-gradient(135deg,#f3ecdd 50%,#1c1a17 50%)}
 .themes button[data-t=kawaii]::before{background:linear-gradient(135deg,#ffd84d 50%,#ef4f6b 50%)}
-.themes button[data-t=dark]::before{background:linear-gradient(135deg,#151a45 50%,#f2cd74 50%)}
 .themes button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #14213d}
 .themes button:hover{background:#0001}
 @media(max-width:900px){footer{padding-bottom:52px!important}}
@@ -30,39 +29,6 @@ html[data-theme=kawaii] .filters select{border:2px solid #14213d}
 html[data-theme=kawaii] .cards a{border:2px solid #14213d}
 
 @media(max-width:760px){html[data-theme=kawaii] aside a{border:2px solid #14213d;background:#fff;color:#14213d}}
-
-/* ---------- Dawn et Night : paysage en origami ---------- */
-html[data-theme=light]{--bg:#dfe0f4;--fg:#2c2550;--soft:#4d4674;--gold:#6b4fb3;--card:#fffdfc;--ink:#2c2550;--muted:#6d668c;--line:#e8e2f1;color-scheme:light}
-html[data-theme=dark]{--bg:#0b0e28;--fg:#fbf6e9;--soft:#c3c4e6;--gold:#f2cd74;--card:#171b3f;--ink:#f6f2e6;--muted:#a9aad0;--line:#303566;color-scheme:dark}
-html[data-theme=light] body{background:var(--bg) url(images/dawn.svg) center bottom/cover fixed}
-html[data-theme=dark] body{background:var(--bg) url(images/night.svg) center bottom/cover fixed}
-html:is([data-theme=light],[data-theme=dark]) .fold{display:none}
-html[data-theme=light] :is(h1,.logo){color:#2c2550;text-shadow:0 2px 24px #fff}
-html[data-theme=dark] :is(h1,.logo){color:#fbf0d2;text-shadow:0 0 34px #f2cd7488}
-html[data-theme=light] rt{color:#a2508a}
-html[data-theme=dark] rt{color:#f2cd74}
-html:is([data-theme=light],[data-theme=dark]) .bar{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);box-shadow:0 14px 40px #15103a40}
-html:is([data-theme=light],[data-theme=dark]) .bar:focus-within{box-shadow:0 0 0 3px var(--gold),0 14px 40px #15103a40}
-html[data-theme=light] :is(.bar button,.primary){background:linear-gradient(135deg,#7a5cc4,#b4579a);color:#fff}
-html[data-theme=dark] :is(.bar button,.primary){background:linear-gradient(135deg,#f9dd93,#e6b653);color:#1a1636}
-html:is([data-theme=light],[data-theme=dark]) :is(.chips button,header a,header button){background:color-mix(in srgb,var(--card) 62%,transparent);backdrop-filter:blur(8px);color:var(--ink);border:1px solid var(--line)}
-html:is([data-theme=light],[data-theme=dark]) header .add{border-color:var(--gold);color:var(--gold)}
-html:is([data-theme=light],[data-theme=dark]) footer{align-self:center;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:30px;padding:4px 16px;margin-bottom:10px}
-html:is([data-theme=light],[data-theme=dark]) .searching footer{justify-self:center;align-self:end}
-html:is([data-theme=light],[data-theme=dark]) :is(.tile,.sheet,.layout main){background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 16px 40px #15103a33}
-html:is([data-theme=light],[data-theme=dark]) .tile{transition:transform .18s}
-html:is([data-theme=light],[data-theme=dark]) .tile:hover{transform:translateY(-5px)}
-html:is([data-theme=light],[data-theme=dark]) :is(#count,#page h4){display:inline-block;align-self:flex-start;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);border-radius:30px;padding:3px 14px}
-html:is([data-theme=light],[data-theme=dark]) .pic:not(.has){background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 22%,var(--card)),var(--card))}
-html:is([data-theme=light],[data-theme=dark]) :is(.hero,aside){color:var(--ink)}
-html:is([data-theme=light],[data-theme=dark]) :is(.layout aside,div.hero p){background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:14px;padding:8px 14px;color:var(--ink)}
-html:is([data-theme=light],[data-theme=dark]) aside a{color:var(--muted)}
-html:is([data-theme=light],[data-theme=dark]) footer a{color:var(--gold)}
-html:is([data-theme=light],[data-theme=dark]) :is(.sheet a,main a){color:var(--gold)}
-html[data-theme=dark] :is(#results,.sheet,#page,dialog){color-scheme:dark}
-html[data-theme=dark] :is(select,.field input,.field textarea,.cards a){background:#20254f;color:#f6f2e6;border-color:#3b4178}
-@media(prefers-reduced-motion:reduce){.tile{transition:none!important}}
-@media(max-width:900px){html:is([data-theme=light],[data-theme=dark]) footer{padding:4px 16px!important;margin-bottom:50px}}
 
 html header a.logo{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 
@@ -112,3 +78,33 @@ html[data-theme=kawaii] body .layout aside a.on{background:#14213d;color:#ffd84d
 /* Accueil sur un seul écran, même avec les vignettes */
 @media(max-height:780px){body:not(.searching) main{gap:16px;padding-bottom:0}html:not([data-theme=studio]) body:not(.searching) h1{font-size:clamp(3.2rem,11vw,5.2rem)}}
 @media(max-height:700px){body:not(.searching) main{gap:12px}html body:not(.searching):not(.x) h1{font-size:clamp(2.8rem,9vw,3.8rem)!important}body:not(.searching) .brand p{display:none}body:not(.searching) header{padding-block:8px}body:not(.searching) footer{padding-block:8px}}
+
+/* ---------- Day & Night : papier washi le jour, encre sumi la nuit (suit l'appareil) ---------- */
+html[data-theme=daynight]{--bg:#f3ecdd;--fg:#1c1a17;--soft:#5b544a;--gold:#b3261e;--card:#fbf7ee;--ink:#1c1a17;--muted:#6a6256;--line:#e2d8c3;--btn:#b3261e;--btnfg:#fff;--orb:#c8372d1f;--crease:#1c1a1710;color-scheme:light}
+@media(prefers-color-scheme:dark){html[data-theme=daynight]{--bg:#14120f;--fg:#f1e9d8;--soft:#bdb3a0;--gold:#ec7a62;--card:#1e1b17;--ink:#f1e9d8;--muted:#a49b89;--line:#38332b;--btn:#ec7a62;--btnfg:#1a1410;--orb:#f1e9d826;--crease:#f1e9d810;color-scheme:dark}}
+html[data-theme=daynight] body{background:var(--bg);background-image:radial-gradient(circle at 84% 20%,var(--orb) 0 74px,#0000 75px),linear-gradient(118deg,#0000 0 56%,var(--crease) 56% 56.12%,#0000 56.12%),linear-gradient(62deg,#0000 0 30%,var(--crease) 30% 30.12%,#0000 30.12%),linear-gradient(225deg,color-mix(in srgb,var(--gold) 8%,#0000) 0 18%,#0000 18%);background-attachment:fixed}
+html[data-theme=daynight] :is(body,button,input,select,textarea,.info b,.stat b){font-family:"Inter","Noto Sans JP",system-ui,sans-serif}
+html[data-theme=daynight] :is(h1,.logo){font-family:"Shippori Mincho","Noto Sans JP",serif;color:var(--ink)}
+html[data-theme=daynight] .fold{display:none}
+html[data-theme=daynight] rt{color:var(--gold);font-family:"Noto Sans JP",sans-serif}
+html[data-theme=daynight] .brand p{font:400 1.05rem "Inter","Noto Sans JP",sans-serif;color:var(--soft);letter-spacing:.01em}
+html[data-theme=daynight] .bar{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px #0000000d,0 18px 48px #0000001f}
+html[data-theme=daynight] .bar:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,#0000),0 18px 48px #0000001f}
+html[data-theme=daynight] :is(.bar button,.primary){background:var(--btn);color:var(--btnfg)}
+html[data-theme=daynight] :is(.chips button,.filters select,select,.field input,.field textarea){background:var(--card);border:1px solid var(--line);color:var(--ink)}
+html[data-theme=daynight] .chips button:hover{border-color:var(--gold);color:var(--gold)}
+html[data-theme=daynight] header :is(a,button){font-weight:600;font-size:.92rem;color:var(--ink)}
+html[data-theme=daynight] header .add{background:var(--ink);border-color:var(--ink);color:var(--card)}
+html[data-theme=daynight] :is(.tile,.sheet,.layout main){background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px #0000000d,0 14px 34px #00000017}
+html[data-theme=daynight] .tile{border-radius:16px;transition:transform .18s,box-shadow .18s}
+html[data-theme=daynight] .tile:hover{transform:translateY(-4px);box-shadow:0 22px 44px #00000026}
+html[data-theme=daynight] .pic:not(.has){background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+html[data-theme=daynight] .stat{background:color-mix(in srgb,var(--ink) 5%,var(--card));border:1px solid var(--line)}
+html[data-theme=daynight] :is(footer a,.sheet a,main a,aside b){color:var(--gold)}
+html[data-theme=daynight] :is(.hero,aside,footer){color:var(--ink)}
+html[data-theme=daynight] main{padding-bottom:0}
+html[data-theme=daynight]:not(.x) body:not(.searching) h1{font-size:clamp(3.2rem,11vw,5.2rem)}
+html[data-theme=daynight] body:not(.searching) main{max-width:760px;gap:18px}
+html[data-theme=daynight] body:not(.searching) .bar{max-width:640px}
+html[data-theme=daynight] header a.logo{font-size:2rem;font-weight:800}
+@media(prefers-reduced-motion:reduce){html[data-theme=daynight] .tile{transition:none}}

@@ -51,3 +51,5 @@ Proposer un plan court avant de coder, avancer par petites étapes testables.
 - `m/<id>.html`, `sitemap.xml`, `robots.txt` sont GÉNÉRÉS : après tout changement de `models.js`, relancer `node tools/build-pages.js` (adresse publique = `BASE` dans ce script).
 - Polices hébergées dans `fonts/` (licence OFL, voir `fonts/licenses.txt`) : plus aucun appel à Google Fonts.
 - Bouton « Copy link » = adresse de la page `m/<id>.html` ; lien « Report it » = nouvelle issue GitHub préremplie.
+- Styles : Studio (défaut), Kawaii, Day & Night (id `daynight`, suit le réglage clair/sombre de l'appareil ; les anciens choix Dawn/Night migrent dessus).
+- « Made by MIKO » (lien vers la chaîne YouTube) dans les pieds de page et dans « About » : discret, jamais de bannière ni de fenêtre.

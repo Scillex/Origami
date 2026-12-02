@@ -1,8 +1,8 @@
-// Choix du style : Studio (vitrine, par défaut), Kawaii, Dawn (id light), Night (id dark). Mémorisé dans le navigateur.
+// Choix du style : Studio (vitrine, par défaut), Kawaii, Day & Night (suit le réglage clair/sombre de l'appareil). Mémorisé dans le navigateur.
 (()=>{
-const THEMES=[["studio","Studio"],["kawaii","Kawaii"],["light","Dawn"],["dark","Night"]],root=document.documentElement;
+const THEMES=[["studio","Studio"],["kawaii","Kawaii"],["daynight","Day & Night"]],root=document.documentElement;
 const read=()=>{try{return localStorage.getItem("style")}catch(e){return null}};
-const apply=t=>{root.dataset.theme=THEMES.some(x=>x[0]===t)?t:"studio"};
+const apply=t=>{if(t==="light"||t==="dark")t="daynight";root.dataset.theme=THEMES.some(x=>x[0]===t)?t:"studio"};
 apply(read());
 document.addEventListener("DOMContentLoaded",()=>{
   const box=document.createElement("div");box.className="themes";box.setAttribute("role","group");box.setAttribute("aria-label","Site style");
