@@ -68,7 +68,6 @@ html[data-theme=studio] body:not(.searching) .bar{max-width:640px}
 .showcase .info b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .showcase .info span:nth-of-type(n+2),.showcase .pic small{display:none}
 @media(max-width:600px){.showcase{gap:8px}.showcase .pic{aspect-ratio:1}.showcase .info{display:none}.showcase .tile{border-radius:12px}}
-@media(max-height:640px){body:not(.searching) .brand p{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-theme=studio] .tile{transition:none}}
 html[data-theme=studio] header a.logo{font-size:2rem;font-weight:800}
 @media(max-width:480px){.stat{padding:9px 8px!important;column-gap:7px!important;grid-template-columns:20px 1fr!important}.stat svg{width:20px!important;height:20px!important}}
@@ -77,7 +76,7 @@ html body .layout aside a.on{background:var(--gold);color:var(--card);font-weigh
 html[data-theme=kawaii] body .layout aside a.on{background:#14213d;color:#ffd84d}
 /* Accueil sur un seul écran, même avec les vignettes */
 @media(max-height:780px){body:not(.searching) main{gap:16px;padding-bottom:0}html:not([data-theme=studio]) body:not(.searching) h1{font-size:clamp(3.2rem,11vw,5.2rem)}}
-@media(max-height:700px){body:not(.searching) main{gap:12px}html body:not(.searching):not(.x) h1{font-size:clamp(2.8rem,9vw,3.8rem)!important}body:not(.searching) .brand p{display:none}body:not(.searching) header{padding-block:8px}body:not(.searching) footer{padding-block:8px}}
+@media(max-height:700px){body:not(.searching) main{gap:12px}html body:not(.searching):not(.x) h1{font-size:clamp(2.8rem,9vw,3.8rem)!important}body:not(.searching) .brand p{font-size:.85rem;margin-top:0}body:not(.searching) header{padding-block:8px}body:not(.searching) footer{padding-block:8px}}
 
 /* ---------- Day & Night : papier washi le jour, encre sumi la nuit (suit l'appareil) ---------- */
 html[data-theme=daynight]{--bg:#f3ecdd;--fg:#1c1a17;--soft:#5b544a;--gold:#b3261e;--card:#fbf7ee;--ink:#1c1a17;--muted:#6a6256;--line:#e2d8c3;--btn:#b3261e;--btnfg:#fff;--orb:#c8372d1f;--crease:#1c1a1710;color-scheme:light}
