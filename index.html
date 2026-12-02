@@ -284,7 +284,7 @@ const info={
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
   const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
   const extra=[];if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Coming soon";extra.push(s)}
-  if(b.dataset.i==="about"){const w=el("p","Made by MIKO, who folds origami and shows the process on ");w.append(link("https://www.youtube.com/@miko-art","YouTube"),".");extra.unshift(w)}
+  if(b.dataset.i==="about"){const w=el("p","Made by MIKO, who folds origami and shows the process on ");w.append(link("https://www.youtube.com/@miko-art","YouTube"),".");const m=el("p","Questions, or a designer who wants a change or a removal? Write to ");const u="ose.contact.unedited000",d="slmail.me",a=el("a",u+"@"+d);a.href="mailto:"+u+"@"+d;m.append(a,".");extra.unshift(w,m)}
   $("info").replaceChildren(el("h2",t),el("p",p),...extra,c);$("infobox").showModal()});
 // Vitrine de l'accueil (style Studio) : les premiers modèles qui ont une photo.
 $("showcase").replaceChildren(...models.filter(m=>m.img).slice(0,4).map(tile));

@@ -54,3 +54,4 @@ Proposer un plan court avant de coder, avancer par petites étapes testables.
 - Styles : Studio (défaut), Kawaii, Day & Night (id `daynight`, suit le réglage clair/sombre de l'appareil ; les anciens choix Dawn/Night migrent dessus).
 - « Made by MIKO » (lien vers la chaîne YouTube) dans les pieds de page et dans « About » : discret, jamais de bannière ni de fenêtre.
 - Accueil : 折り紙 en grand, sous-titre « OSE · Origami Search Engine » (OSE = sigle d'usage, pas un nom officiel).
+- Contact (About) : alias e-mail SimpleLogin, construit en JS (pas en clair dans le HTML) ; demandes de retrait = ce contact + lien Report (issues GitHub).
