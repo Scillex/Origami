@@ -43,3 +43,4 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:22px 0}foote
 .facts div{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .facts dt{font-size:.78rem;color:var(--muted)}.facts dd{margin:0;font-weight:700}
 .tags a{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:2px 12px;margin:2px;text-decoration:none}
+.logo rt{display:none}
