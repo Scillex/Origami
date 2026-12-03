@@ -133,7 +133,7 @@ dialog{max-height:90vh}
 <body>
 <svg class="fold l" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg><svg class="fold r" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8697d" d="M5 20L55 50 30 90z"/><path fill="#f4a3ad" d="M5 20L95 5 55 50z"/><path fill="#be8b37" d="M55 50L95 5 78 80z"/><path fill="#f0c370" d="M55 50L78 80 30 90z"/></svg>
 <div class="app" id="app">
-<header><a href="beginners.html#resources">Help</a><a href="beginners.html">Beginners</a><a href="history.html">History</a><button data-i="about">About</button><button class="add" data-i="add"><span class="plus">+ </span>Add<span class="long"> a model</span></button></header>
+<header><a href="beginners.html#resources">Help</a><a href="beginners.html">Beginners</a><a href="history.html">History</a><button data-i="about">About</button><button class="add" data-i="add"><span class="plus">+ </span>Add<span class="long"> a model</span></button><a class="me" href="preview.html#signin" aria-label="Account (preview)" title="Account (preview)"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></a></header>
 <main>
   <div class="brand"><h1 id="home" tabindex="0" lang="ja"><ruby>折<rt>お</rt></ruby>り<ruby>紙<rt>がみ</rt></ruby></h1><p><b class="ose">OSE</b> · Origami Search Engine</p></div>
   <form class="bar" id="search" role="search"><input id="q" placeholder="Crane, tsuru, frog…" aria-label="Search origami models" autocomplete="off"><button>Search</button></form>
@@ -283,8 +283,8 @@ const info={
  add:["Coming soon","Adding your own models is not open yet. It will arrive with free accounts for contributors. Searching stays free and needs no account."],
  about:["A community project","Searching is free and needs no account. Designers are credited, and instructions are shared only with permission or linked. Optional support would help pay for hosting and for the time spent building the site."]};
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
-  const [t,p]=info[b.dataset.i],c=el("button","Close","primary");c.onclick=()=>$("infobox").close();
-  const extra=[];if(b.dataset.i==="add"){const l=el("a","See how it will work");l.href="preview.html";extra.push(l)}
+  const [t,p]=info[b.dataset.i],c=el("button","Close",b.dataset.i==="add"?"":"primary");c.onclick=()=>$("infobox").close();
+  const extra=[];if(b.dataset.i==="add"){const l=el("a","Try the preview →","demo primary");l.href="preview.html";const n=el("p","Want to see how it will work? Click through a demo of accounts, adding a model and “I folded it”. Nothing is saved.");extra.push(n,l)}
   if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Coming soon";extra.push(s)}
   if(b.dataset.i==="about"){const w=el("p","Made by MIKO, who folds origami and shows the process on ");w.append(link("https://www.youtube.com/@miko-art","YouTube"),".");const m=el("p","Questions, or a designer who wants a change or a removal? Write to ");const u="ose.contact.unedited000",d="slmail.me",a=el("a",u+"@"+d);a.href="mailto:"+u+"@"+d;m.append(a,".");extra.unshift(w,m)}
   $("info").replaceChildren(el("h2",t),el("p",p),...extra,c);$("infobox").showModal()});

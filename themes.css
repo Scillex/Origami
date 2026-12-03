@@ -127,3 +127,18 @@ html body .themes{left:50%;right:auto;transform:translateX(-50%);bottom:max(8px,
 html body .themes button{width:26px;height:26px}
 html body .themes button::before{width:15px;height:15px}
 }
+/* Furigana : visibles seulement au survol (ou au toucher/focus) du titre ; place réservée pour ne rien décaler */
+html body .brand h1 rt{opacity:0;transition:opacity .25s}
+html body .brand h1:is(:hover,:focus,:focus-visible) rt{opacity:1}
+/* Sous-titre OSE : seulement sur la page d'accueil */
+html body.searching .brand p{display:none!important}
+/* Pastille de compte (aperçu) en haut à droite */
+html body header a.me{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid currentColor;margin-left:4px;opacity:.85}
+html body header a.me:hover{opacity:1}
+/* Lien d'aperçu bien visible dans la boîte « Add a model » */
+html body #info a.demo{display:block;text-align:center;padding:12px 16px;border-radius:30px;font-weight:700;text-decoration:none;margin-block:4px}
+html body #info a.demo:hover{filter:brightness(1.1)}
+@media(max-width:600px){html body header a.me{width:30px;height:30px;padding:0;margin-left:0}}
+html body #info a.demo{color:#fff}
+html[data-theme=kawaii] body #info a.demo{color:#14213d}
+html[data-theme=daynight] body #info a.demo{color:var(--btnfg)}
