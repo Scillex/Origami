@@ -55,3 +55,4 @@ Proposer un plan court avant de coder, avancer par petites étapes testables.
 - « Made by MIKO » (lien vers la chaîne YouTube) dans les pieds de page et dans « About » : discret, jamais de bannière ni de fenêtre.
 - Accueil : 折り紙 en grand, sous-titre « OSE · Origami Search Engine » (OSE = sigle d'usage, pas un nom officiel).
 - Contact (About) : alias e-mail SimpleLogin, construit en JS (pas en clair dans le HTML) ; demandes de retrait = ce contact + lien Report (issues GitHub).
+- `preview.html` : maquette cliquable (comptes, ajout de modèle, « I folded it », modération) pour montrer l'idée ; rien n'est enregistré, `noindex`, liée depuis la boîte « Add a model ». À retirer ou remplacer quand les vrais comptes existeront.

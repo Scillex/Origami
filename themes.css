@@ -107,3 +107,23 @@ html[data-theme=daynight] body:not(.searching) main{max-width:760px;gap:18px}
 html[data-theme=daynight] body:not(.searching) .bar{max-width:640px}
 html[data-theme=daynight] header a.logo{font-size:2rem;font-weight:800}
 @media(prefers-reduced-motion:reduce){html[data-theme=daynight] .tile{transition:none}}
+
+/* ---------- Téléphone : en-tête sur une ligne, pastilles de style en bas, accueil allégé ---------- */
+@media(max-width:600px){
+html body header{flex-wrap:nowrap;justify-content:space-between;gap:0;padding-block:8px}
+html body header :is(a,button){padding:6px 7px;font-size:.88rem;line-height:1.3;white-space:nowrap;display:inline-flex;align-items:center}
+html body header .add{padding:6px 14px}
+html body header .add :is(.plus,.long){display:none}
+html body .searching .app{grid-template-rows:auto auto auto auto 1fr auto}
+html body .searching header{grid-area:1/1/2/-1;flex-wrap:nowrap}
+html body .searching .brand{grid-area:2/1/3/-1;justify-self:center;margin-bottom:6px}
+html body .searching .bar{grid-area:3/1/4/-1}
+html body .searching #results,html body .searching #page{grid-area:4/1/6/-1}
+html body .searching footer{grid-area:6/1/7/-1}
+html body footer .fc{display:none}
+html body .fold.l{display:none}
+html body footer{padding-bottom:60px}
+html body .themes{left:50%;right:auto;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,0px))}
+html body .themes button{width:26px;height:26px}
+html body .themes button::before{width:15px;height:15px}
+}

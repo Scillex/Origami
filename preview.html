@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How accounts could work · 折り紙 OSE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: one narrow column, a header with four flow tabs, one view at a time. Same look as the OSE site (Studio): indigo on cool white. */
+:root{color-scheme:light;--bg:#f8f8fb;--fg:#151826;--soft:#5a6076;--card:#ffffff;--line:#e3e5ef;--accent:#3546c9;--accent-fg:#ffffff;--tint:#eef0ff;--ok:#17703f;--ok-bg:#e4f5ec;--warn:#8f5200;--warn-bg:#fff2dc;--bad:#a3232e;--bad-bg:#fde8ea;--shadow:0 2px 6px #1518260a,0 14px 34px #15182614;--sans:"Inter",system-ui,sans-serif;--serif:"Shippori Mincho","Noto Serif JP",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--fg:#eef0fa;--soft:#a3a9c4;--card:#181c30;--line:#2b3052;--accent:#8c9bff;--accent-fg:#0f1220;--tint:#1e2442;--ok:#6fd49a;--ok-bg:#14291f;--warn:#f0b35a;--warn-bg:#2d2414;--bad:#ff8f99;--bad-bg:#33181c;--shadow:0 14px 34px #0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--fg:#eef0fa;--soft:#a3a9c4;--card:#181c30;--line:#2b3052;--accent:#8c9bff;--accent-fg:#0f1220;--tint:#1e2442;--ok:#6fd49a;--ok-bg:#14291f;--warn:#f0b35a;--warn-bg:#2d2414;--bad:#ff8f99;--bad-bg:#33181c;--shadow:0 14px 34px #0006;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+.demo{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px));background:var(--warn-bg);color:var(--warn);font-size:.86rem;text-align:center}
+.demo b{font-weight:700}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-block:22px 6px}
+.brand{font:800 1.9rem/1 var(--serif);text-decoration:none;color:var(--fg)}
+.brand small{display:block;font:600 .6rem/1.3 var(--sans);letter-spacing:.1em;color:var(--soft);margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:4px 6px 4px 12px;font-size:.88rem}
+.chip button{border:0;background:var(--tint);color:var(--accent);border-radius:30px;padding:3px 10px;font:600 .8rem var(--sans);cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+nav a{border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;border-radius:30px;padding:6px 14px;font-weight:600;font-size:.92rem}
+nav a[aria-current=page]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+h1,h2{font-family:var(--serif);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.4rem)}
+h2{font-size:1.25rem}
+h3{font-size:1rem;margin:0}
+.lead{color:var(--soft);margin:8px 0 22px;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.stack{display:grid;gap:16px}
+.note{font-size:.88rem;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+label span.hint{font-weight:400;color:var(--soft)}
+input[type=text],input[type=url],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem}
+.check input{margin-top:4px;flex:none;accent-color:var(--accent)}
+.btn{font:700 .95rem var(--sans);border-radius:30px;padding:10px 20px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.btn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.provs{display:grid;gap:10px}
+.provs .btn{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 18px;border-radius:14px}
+.provs .btn small{font-weight:400;color:var(--soft)}
+.tag{display:inline-block;border-radius:30px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.tag.wait{background:var(--warn-bg);color:var(--warn)}
+.tag.good{background:var(--ok-bg);color:var(--ok)}
+.tag.ask{background:var(--tint);color:var(--accent)}
+.tag.no{background:var(--bad-bg);color:var(--bad)}
+.alert{border-left:4px solid var(--warn);background:var(--warn-bg);color:var(--fg);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;font:700 .8rem var(--sans);font-style:normal}
+.steps li.done i{background:var(--ok-bg);color:var(--ok)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs figure{margin:0;width:120px}
+.ph{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;font:700 .8rem var(--sans);color:#fff;background:linear-gradient(135deg,#c9544d,#e88a6b)}
+.ph.b{background:linear-gradient(135deg,#3b6fb5,#68a6d8)}
+.ph.c{background:linear-gradient(135deg,#6a8f3d,#a2c46a)}
+.thumbs img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+figcaption{font-size:.78rem;color:var(--soft);margin-top:4px}
+.item{display:grid;gap:10px}
+.item header{padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.9rem}
+.checks li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.checks li.warn::before{content:"! ";color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.cmt{border-top:1px solid var(--line);padding-top:10px;font-size:.92rem}
+.cmt b{font-size:.88rem}
+ul.plain{margin:0;padding-left:1.1em}
+footer{margin-top:34px;color:var(--soft);font-size:.82rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Preview only.</b> Nothing on this page is saved or sent. Accounts and adding models are not open yet. Names and photos are examples.</div>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html" lang="ja" aria-label="Back to the search engine">折り紙<small>OSE · Origami Search Engine</small></a>
+  <div id="who" class="chip" hidden><span id="whoName">Example folder</span><button type="button" id="out">Sign out</button></div>
+</header>
+<nav aria-label="Preview steps">
+  <a href="#signin">Sign in</a>
+  <a href="#add">Add a model</a>
+  <a href="#folded">I folded it</a>
+  <a href="#review">Review (moderators)</a>
+</nav>
+
+<main>
+<!-- SIGN IN -->
+<section id="v-signin" class="stack">
+  <div><h1>Join to contribute</h1>
+  <p class="lead">Searching the site is free and always will be, with no account. You only sign in to add a model, share a photo of your fold, like, or comment.</p></div>
+  <div class="panel stack">
+    <h2>Choose how to sign in</h2>
+    <div class="provs">
+      <button type="button" class="btn" data-prov="GitHub"><span>Continue with GitHub</span><small>for people who code</small></button>
+      <button type="button" class="btn" data-prov="Google"><span>Continue with Google</span><small>the fastest for most people</small></button>
+      <button type="button" class="btn" data-prov="Discord"><span>Continue with Discord</span><small>for origami communities</small></button>
+    </div>
+    <p class="note">In this preview, a button only moves to the next screen. In the real version, the sign-in page of that service opens.</p>
+  </div>
+  <div class="panel stack">
+    <h2>What we keep, and what we don't</h2>
+    <ul class="plain">
+      <li>We keep your public name, your profile picture and what you post.</li>
+      <li>We never see or store a password. The sign-in service handles it.</li>
+      <li>No advertising, no tracking of what you search.</li>
+      <li>You can delete your account and your posts at any time.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ADD A MODEL -->
+<section id="v-add" class="stack" hidden>
+  <div><h1>Add a model</h1>
+  <p class="lead">Tell us who designed it and where to learn it. A volunteer checks every new model before it appears.</p></div>
+  <form id="addForm" class="panel stack" novalidate>
+    <div class="row">
+      <label for="mName">Model name<input id="mName" type="text" placeholder="Koi" required autocomplete="off"></label>
+      <label for="mDes">Designer <span class="hint">required</span><input id="mDes" type="text" placeholder="Robert J. Lang" required autocomplete="off"></label>
+    </div>
+    <div id="dup" class="alert" hidden></div>
+    <div class="row">
+      <label for="mSrc">Where can people learn it?
+        <select id="mSrc"><option>A book</option><option>The designer's own video</option><option>The designer's website</option><option>Another video</option><option>I don't know</option></select></label>
+      <label for="mLink">Book title or link <span class="hint">optional</span><input id="mLink" type="text" placeholder="Origami Design Secrets"></label>
+    </div>
+    <div class="row">
+      <label for="mPaper">Paper <span class="hint">optional</span><input id="mPaper" type="text" placeholder="Single tissue"></label>
+      <label for="mSize">Starting size <span class="hint">optional</span><input id="mSize" type="text" placeholder="50 cm"></label>
+      <label for="mLevel">Level
+        <select id="mLevel"><option>Not sure</option><option>Beginner</option><option>Intermediate</option><option>Complex</option></select></label>
+    </div>
+    <div class="stack">
+      <label for="mPhotos">Photos of your own fold <span class="hint">up to 4, JPG or PNG</span><input id="mPhotos" type="file" accept="image/*" multiple></label>
+      <div id="prev" class="thumbs" aria-live="polite"></div>
+    </div>
+    <div class="stack">
+      <label class="check"><input type="checkbox" required> I folded this model myself.</label>
+      <label class="check"><input type="checkbox" required> I am not uploading diagrams or crease patterns that belong to someone else.</label>
+      <label class="check"><input type="checkbox" required> I allow the site to show my photos with my name next to them.</label>
+    </div>
+    <div><button class="btn main" type="submit">Send for review</button></div>
+  </form>
+  <div id="sent" class="panel stack" hidden>
+    <h2>Thank you. Your model is waiting for review.</h2>
+    <ol class="steps">
+      <li class="done"><i>✓</i><div><b>Received</b><br><span class="note">Just now.</span></div></li>
+      <li><i>2</i><div><b>Checked by a volunteer</b><br><span class="note">Designer credited, source given, no copied diagrams, not a duplicate. Usually within a few days.</span></div></li>
+      <li><i>3</i><div><b>Published</b><br><span class="note">It appears in search, with your name under your photos.</span></div></li>
+    </ol>
+    <div><button class="btn" type="button" id="again">Add another model</button></div>
+  </div>
+</section>
+
+<!-- I FOLDED IT -->
+<section id="v-folded" class="stack" hidden>
+  <div><h1>I folded it</h1>
+  <p class="lead">On any model page, people can show their own fold. This is how the Koi page could look.</p></div>
+  <div class="panel stack">
+    <div><h2>Koi</h2><p class="note" style="margin:2px 0 0">by Robert J. Lang · Complex · Book: Origami Design Secrets</p></div>
+    <h3>Folded by the community <span class="note" id="fcount">(2)</span></h3>
+    <div class="thumbs" id="fgal">
+      <figure><div class="ph">Example</div><figcaption>Example folder · 40 cm paper</figcaption></figure>
+      <figure><div class="ph b">Example</div><figcaption>Example folder · first try</figcaption></figure>
+    </div>
+    <div class="stack" style="border-top:1px solid var(--line);padding-top:14px">
+      <label for="fPhoto">Add your own photo <span class="hint">needs an account</span><input id="fPhoto" type="file" accept="image/*"></label>
+      <label for="fCap">A short caption <span class="hint">paper, size, how it went</span><input id="fCap" type="text" placeholder="Folded from 50 cm single tissue"></label>
+      <div><button class="btn main" type="button" id="fSend">Share my fold</button> <span id="fMsg" class="note" role="status"></span></div>
+    </div>
+    <div class="actions" style="border-top:1px solid var(--line);padding-top:14px">
+      <button class="btn" type="button" id="like" aria-pressed="false">♡ Like · <span id="likes">12</span></button>
+      <span class="note" style="align-self:center">One like per account.</span>
+    </div>
+    <div class="stack">
+      <h3>Comments</h3>
+      <div class="cmt"><b>Example folder</b><br>The scales are the hard part. Thin paper helps a lot.</div>
+      <label for="cText">Write a comment<textarea id="cText" rows="2" placeholder="Be kind and specific."></textarea></label>
+      <div><button class="btn" type="button" id="cSend">Post comment</button> <span id="cMsg" class="note" role="status"></span></div>
+      <p class="note">Comments are checked before they appear. Anyone can report a photo or a comment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section id="v-review" class="stack" hidden>
+  <div><h1>Review queue</h1>
+  <p class="lead">What a moderator sees. Every new model and photo is checked against the same short list.</p></div>
+  <div id="queue" class="stack"></div>
+  <div class="panel stack">
+    <h2>The rules, in four lines</h2>
+    <ul class="plain">
+      <li><b>Credit the designer.</b> Always, with the book or video where the model comes from.</li>
+      <li><b>Respect the designer's rights.</b> Diagrams and crease patterns are shown only with permission, or linked.</li>
+      <li><b>Only your own work.</b> Photos are of folds you made.</li>
+      <li><b>Designers decide.</b> A designer can ask to change or remove a page at any time, and we do it.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>OSE · Origami Search Engine · free and made for the community · Made by MIKO</footer>
+</div>
+
+<script>
+(function(){
+  var views=["signin","add","folded","review"],ex=[["koi","robert j. lang"],["cobra","pham dieu huy"],["scorpion","mk"],["teatime","tomohiro tachi"],["tortoise","nguyen hung cuong"]];
+  var $=function(id){return document.getElementById(id)},user=null;
+  function show(){
+    var h=(location.hash||"#signin").slice(1);if(views.indexOf(h)<0)h="signin";
+    views.forEach(function(v){$("v-"+v).hidden=v!==h});
+    document.querySelectorAll("nav a").forEach(function(a){a.removeAttribute("aria-current");if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page")});
+    window.scrollTo(0,0);
+  }
+  function who(){$("who").hidden=!user;if(user)$("whoName").textContent="Example folder · "+user}
+  window.addEventListener("hashchange",show);
+  document.querySelectorAll("[data-prov]").forEach(function(b){b.onclick=function(){user=b.dataset.prov;who();location.hash="#add"}});
+  $("out").onclick=function(){user=null;who();location.hash="#signin"};
+  // doublon : prévenir avant d'ajouter un modèle déjà présent
+  function dup(){
+    var n=$("mName").value.trim().toLowerCase(),d=$("mDes").value.trim().toLowerCase(),hit=null;
+    if(n.length>2&&d.length>2)ex.forEach(function(e){if(e[0]===n&&e[1]===d)hit=e});
+    var box=$("dup");box.hidden=!hit;
+    if(hit)box.textContent="This model is already on the site. Instead of adding it again, you can share your photo on its page (the 'I folded it' tab).";
+  }
+  $("mName").oninput=dup;$("mDes").oninput=dup;
+  $("mPhotos").onchange=function(){
+    var box=$("prev");box.replaceChildren();
+    Array.prototype.slice.call(this.files,0,4).forEach(function(f){
+      var fig=document.createElement("figure"),img=document.createElement("img"),cap=document.createElement("figcaption");
+      img.src=URL.createObjectURL(f);img.alt="Preview of "+f.name;cap.textContent=f.name.slice(0,22);fig.append(img,cap);box.append(fig)});
+  };
+  $("addForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){this.reportValidity();return}
+    this.hidden=true;$("sent").hidden=false;window.scrollTo(0,0);
+  });
+  $("again").onclick=function(){$("addForm").reset();$("prev").replaceChildren();$("dup").hidden=true;$("addForm").hidden=false;$("sent").hidden=true};
+  // I folded it
+  $("fSend").onclick=function(){
+    var ok=!!user;$("fMsg").textContent=ok?"Sent. It will appear once a moderator has looked at it.":"Sign in first (tab 'Sign in'). In the real site this opens the sign-in choices.";
+  };
+  $("cSend").onclick=function(){
+    var t=$("cText").value.trim();
+    $("cMsg").textContent=!user?"Sign in first to comment.":!t?"Write something first.":"Thanks. Your comment is waiting for approval.";
+    if(user&&t)$("cText").value="";
+  };
+  var liked=false,n=12;
+  $("like").onclick=function(){
+    if(!user){$("fMsg").textContent="Sign in first to like.";return}
+    liked=!liked;n+=liked?1:-1;$("likes").textContent=n;$("like").setAttribute("aria-pressed",liked);
+  };
+  // file d'attente d'exemple
+  var items=[
+    {t:"Teatime",by:"Tomohiro Tachi",who:"Example folder A",checks:[["Designer credited",1],["Source given: video link",1],["Photos are the person's own fold",1],["No copied diagram",1]]},
+    {t:"Koi",by:"Robert J. Lang",who:"Example folder B",checks:[["Designer credited",1],["Source given: book",1],["Photos are the person's own fold",1],["Possible duplicate: Koi by Robert J. Lang is already on the site",0]]},
+    {t:"Dragon (crease pattern PDF)",by:"Unknown",who:"Example folder C",checks:[["Designer credited",0],["Source given",0],["A crease pattern is attached. Permission from the designer is needed",0]]}
+  ];
+  var q=$("queue");
+  items.forEach(function(it){
+    var d=document.createElement("article");d.className="panel item";
+    var lis=it.checks.map(function(c){return '<li class="'+(c[1]?"":"warn")+'">'+c[0]+'</li>'}).join("");
+    d.innerHTML='<header><div><h2></h2><p class="note" style="margin:2px 0 0"></p></div><span class="tag wait">Waiting</span></header><ul class="checks">'+lis+'</ul><div class="actions"><button class="btn ok" type="button">Approve</button><button class="btn" type="button">Ask for changes</button><button class="btn bad" type="button">Decline</button></div>';
+    d.querySelector("h2").textContent=it.t;d.querySelector(".note").textContent="by "+it.by+" · sent by "+it.who;
+    var tag=d.querySelector(".tag"),bs=d.querySelectorAll("button");
+    function set(c,txt){tag.className="tag "+c;tag.textContent=txt}
+    bs[0].onclick=function(){set("good","Approved")};bs[1].onclick=function(){set("ask","Changes asked")};bs[2].onclick=function(){set("no","Declined")};
+    q.append(d);
+  });
+  show();
+})();
+</script>
+</body>
+</html>
