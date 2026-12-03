@@ -144,3 +144,7 @@ html[data-theme=kawaii] body #info a.demo{color:#14213d}
 html[data-theme=daynight] body #info a.demo{color:var(--btnfg)}
 /* Furigana : seulement sur l'accueil (survol). Ailleurs : jamais. */
 html body.searching .brand h1 rt,html body .logo rt{display:none}
+/* Accueil : la vignette grossit un peu au survol (tous les styles) */
+html body .showcase .tile{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){html body .showcase .tile:hover{transform:scale(1.06) translateY(-2px);position:relative;z-index:2}}
+@media(prefers-reduced-motion:reduce){html body .showcase .tile{transition:none}html body .showcase .tile:hover{transform:none}}
