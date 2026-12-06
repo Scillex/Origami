@@ -24,6 +24,9 @@ node tools/build-pages.js
 
 This rewrites `m/`, `sitemap.xml` and `robots.txt`. Open `index.html` in a browser, or serve the folder with any static server.
 
+## Licence
+The code is under the [MIT licence](LICENSE). The licence covers the code only: photos are © MIKO, and models and crease patterns belong to their designers.
+
 ## Photos and credits
 Photos marked "folded and photographed by MIKO" are by MIKO. The designs belong to their creators.
 
