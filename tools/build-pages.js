@@ -56,7 +56,7 @@ ${names.length ? `<p class="tags"><b>Also called:</b> ${names.map(([l, v]) => `<
 </section>
 </main>
 </div>
-<footer>Free and made for the community · Made by <a href="https://www.youtube.com/@miko-art" target="_blank" rel="noopener">MIKO</a> · <a href="${report}" target="_blank" rel="noopener">Report a problem with this page</a></footer>
+<footer>Free and made for the community · Made by <a href="https://www.youtube.com/@miko-art" target="_blank" rel="noopener">MIKO</a> · <a href="../privacy.html">Privacy</a> · <a href="${report}" target="_blank" rel="noopener">Report a problem with this page</a></footer>
 </body>
 </html>
 `;

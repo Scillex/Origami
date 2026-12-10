@@ -52,9 +52,9 @@
         return c.auth.signInWithOAuth({provider:"github",options:{redirectTo:back}})
       }).then(function(r){if(r&&r.error)throw r.error}).catch(function(e){go.disabled=false;note.textContent="Sign-in did not start: "+(e&&e.message||"try again later")+"."})
     };
-    var more=el("p","Searching never needs an account. We only keep your public GitHub name and picture, plus what you choose to post. Google and Discord sign-in are coming.","muted");
-    var prev=el("a","See how accounts will work");prev.href="preview.html";
-    show([el("h2","Sign in"),el("p","An account lets you like models, share photos of origami you folded, and comment. Everything you post is checked by a moderator first."),go,note,more,prev,closeBtn()])
+    var more=el("p","Searching never needs an account. We keep your public GitHub name, picture and email, plus what you choose to post. Google and Discord sign-in are coming.","muted");
+    var prev=el("a","See how accounts will work");prev.href="preview.html";var priv=el("a","Privacy and community rules");priv.href="privacy.html";
+    show([el("h2","Sign in"),el("p","An account lets you like models, share photos of origami you folded, and comment. Everything you post is checked by a moderator first."),go,note,more,priv,prev,closeBtn()])
   }
   function signedIn(){
     var out=el("button","Sign out","primary");out.type="button";
