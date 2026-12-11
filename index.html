@@ -153,7 +153,8 @@ dialog{max-height:90vh}
 </div>
 <dialog id="infobox"><div id="info"></div></dialog>
 <script src="models.js"></script>
-<script src="accounts.js" defer></script>
+<script src="accounts.js"></script>
+<script src="community.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -256,7 +257,7 @@ function renderSheet(m){
   head.append(el("h2",m.n),el("p","by "+m.d+(m.ph&&m.ph!==m.d?" · folded and photographed by "+m.ph:""),"by"));
   [m.l,m.a!=="To check"?m.a+(m.a==="Book"?"":" instructions"):""].filter(known).forEach(v=>badges.append(el("span",v,"badge")));
   [["Time",m.h],["Paper",m.p],["Starting size",m.s],["Sheets",m.c>1?m.c:""],["Finished size",m.f],["Book",m.bk]].forEach(([k,v])=>{if(known(v))stats.append(stat(k,v))});
-  head.append(badges,stats);
+  head.append(badges,stats);if(window.OSEC)head.append(window.OSEC.likeBar(m));
   const left=el("div"),right=el("div"),cols=el("div","","cols"),card=el("div","","sheet"),more=el("div","","grid");
   left.append(photo,...(thumbs.children.length?[thumbs]:[]));
   if(m.t){const t=panel("Folding tip",el("p",m.t));t.classList.add("tip");right.append(t)}
@@ -265,7 +266,7 @@ function renderSheet(m){
   if(local&&norm(local)!==norm(m.n)){const p=el("p",local);p.lang=lang;right.append(panel("Also known as",p))}
   if(!stats.children.length&&!m.t)right.append(panel("Details",el("p","Folding details are coming soon.","muted")));
   if(m.u)right.append(video(m));
-  right.append(panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));
+  right.append(window.OSEC?window.OSEC.folded(m):panel("I folded it",el("p","Photos from other folders will appear here once accounts exist.","muted")));if(window.OSEC)right.append(window.OSEC.comments(m));
   const rp=el("p","","muted report");rp.append("A mistake, or a designer asking for a change or removal? ");
   rp.append(link("https://github.com/Scillex/Origami/issues/new?title="+encodeURIComponent("Report: "+m.n+" ("+m.d+")")+"&body="+encodeURIComponent("Page: "+location.href+"\n\nWhat should be changed?\n"),"Report it"));right.append(rp);
   cols.append(left,right);card.append(top,head,cols);
@@ -284,6 +285,7 @@ const info={
  add:["Coming soon","Adding your own models is not open yet. It will arrive with free accounts for contributors. Searching stays free and needs no account."],
  about:["A community project","Searching is free and needs no account. Designers are credited, and instructions are shared only with permission or linked. Optional support would help pay for hosting and for the time spent building the site."]};
 document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.i==="add"&&window.OSEC){window.OSEC.addModel();return}
   const [t,p]=info[b.dataset.i],c=el("button","Close",b.dataset.i==="add"?"":"primary");c.onclick=()=>$("infobox").close();
   const extra=[];if(b.dataset.i==="add"){const l=el("a","Try the preview →","demo primary");l.href="preview.html";const n=el("p","Want to see how it will work? Click through a demo of accounts, adding a model and “I folded it”. Nothing is saved.");extra.push(n,l)}
   if(b.dataset.i==="about"){const s=el("button","Support the project");s.onclick=()=>s.textContent="Coming soon";extra.push(s)}

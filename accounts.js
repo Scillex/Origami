@@ -5,7 +5,7 @@
   var STORE="sb-efcjninbnwinecrchhow-auth-token";
   var btn=document.querySelector("header .me"),box=document.getElementById("infobox"),inner=document.getElementById("info");
   if(!btn||!box||!inner)return;
-  var client=null,loading=null,user=null;
+  var client=null,loading=null,user=null,subs=[];
   function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
   function stored(){try{return !!localStorage.getItem(STORE)}catch(e){return false}}
   function returning(){return /[?&]code=/.test(location.search)||/access_token=/.test(location.hash)}
@@ -38,7 +38,8 @@
     var old=btn.querySelector("img.avatar");if(old)old.remove();
     var svg=btn.querySelector("svg");
     if(pic){var i=el("img","","avatar");i.src=pic;i.alt="";i.referrerPolicy="no-referrer";btn.append(i);if(svg)svg.style.display="none"}
-    else if(svg)svg.style.display=""
+    else if(svg)svg.style.display="";
+    subs.forEach(function(f){try{f(user)}catch(e){}})
   }
   function show(children){inner.replaceChildren.apply(inner,children);if(!box.open)box.showModal()}
   function closeBtn(primary){var c=el("button","Close",primary?"primary":"");c.type="button";c.onclick=function(){box.close()};return c}
@@ -60,8 +61,20 @@
     var out=el("button","Sign out","primary");out.type="button";
     out.onclick=function(){out.disabled=true;load().then(function(c){return c.auth.signOut()}).then(function(){box.close()},function(){out.disabled=false})};
     var who=el("p","Signed in as "+name()+".");
-    show([el("h2","Your account"),who,el("p","Likes, “I folded it” photos and comments are coming next.","muted"),out,closeBtn()])
+    show([el("h2","Your account"),who,el("p","You can like models, add photos of origami you folded, comment, and suggest models. A moderator checks photos and comments before they appear.","muted"),out,closeBtn()]);
+    if(window.OSEC&&window.OSEC.isModerator)window.OSEC.isModerator().then(function(yes){
+      if(yes&&box.open&&inner.contains(out)){var m=el("button","Moderation queue");m.type="button";m.onclick=function(){window.OSEC.moderation()};inner.insertBefore(m,out)}})
   }
+  window.OSEA={
+    user:function(){return user},
+    onChange:function(f){subs.push(f)},
+    show:show,closeBtn:closeBtn,el:el,
+    signIn:function(msg){signedOut(msg)},
+    token:function(){
+      if(!user&&!stored())return Promise.resolve(null);
+      return load().then(function(c){return c.auth.getSession()}).then(function(r){return r.data&&r.data.session?r.data.session.access_token:null},function(){return null})
+    }
+  };
   btn.addEventListener("click",function(){
     if(user){signedIn();return}
     if(stored()||returning()){load().then(function(){user?signedIn():signedOut()},function(e){signedOut(e.message)})}

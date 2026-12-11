@@ -150,3 +150,27 @@ html body.searching .brand h1 rt,html body .logo rt{display:none}
 html body .showcase .tile{transition:transform .2s ease,box-shadow .2s ease}
 @media(hover:hover){html body .showcase .tile:hover{transform:scale(1.06) translateY(-2px);position:relative;z-index:2}}
 @media(prefers-reduced-motion:reduce){html body .showcase .tile{transition:none}html body .showcase .tile:hover{transform:none}}
+/* Communauté : likes, photos, commentaires, modération */
+html body .likebar{margin-top:10px}
+html body .likebtn{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+html body .likebtn:hover{border-color:var(--gold)}
+html body .likebtn[aria-pressed=true]{color:#d6455d;border-color:#d6455d}
+html body .likebtn[aria-pressed=false] svg path{fill:none;stroke:currentColor;stroke-width:2}
+html body .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:8px}
+html body .cgrid:empty{display:none}
+html body .cfig{margin:0;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+html body .cfig img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+html body .cfig figcaption{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:6px 8px;font-size:.82rem}
+html body .cfig figcaption em{flex-basis:100%;font-style:normal;opacity:.8}
+html body .av{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--line);display:inline-block;flex:none}
+html body .av img{width:100%;height:100%;object-fit:cover;display:block}
+html body .comment{padding:8px 0;border-top:1px solid var(--line)}
+html body .comment p{margin:0}
+html body .who{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:0 0 4px!important}
+html body .cform{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+html body :is(.cform,#info) textarea,html body #info input[type=text],html body #info input:not([type]){width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+html body #info{max-height:82vh;overflow-y:auto}
+html body #info .check{display:block;font-size:.9rem}
+html body .moditem{padding:10px 0;border-top:1px solid var(--line)}
+html body .moditem img{max-width:100%;max-height:260px;border-radius:8px;display:block;margin-bottom:6px}
+html body .modbar{display:flex;gap:8px;flex-wrap:wrap}
